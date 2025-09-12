@@ -238,7 +238,7 @@ export default function RegisterPage() {
     const stepTitles = [t('step1Title', 'register'), t('step2Title', 'register'), t('step3Title', 'register')];
 
     return (
-        <Card className="w-full max-w-lg">
+        <Card className="w-full max-w-lg mx-auto">
             <CardHeader>
                 <div className="text-center mb-4">
                      <Leaf className="h-10 w-10 text-primary mx-auto" />
