@@ -4,8 +4,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useUserProfile } from "@/contexts/user-profile-context";
 import { useLanguage } from "@/contexts/language-context";
-import { Award, Leaf, Star, Trophy } from "lucide-react";
+import { Award, Leaf, Star, Trophy, Droplets, Recycle } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
+
+const badgeIcons: { [key: string]: React.ComponentType<any> } = {
+    Leaf: Leaf,
+    Droplets: Award, // Using Award for Water-Saver as an example
+    Recycle: Recycle
+};
+
 
 export default function ProfilePage() {
     const { profile } = useUserProfile();
@@ -61,16 +68,18 @@ export default function ProfilePage() {
                     <CardTitle>{t('dashboardBadgesEarned', 'dashboard')}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-wrap gap-4">
-                    {profile.gamification.badges.map((badge, index) => (
-                        <div key={index} className="flex flex-col items-center text-center gap-2 p-4 border rounded-lg w-32">
-                           <div className="p-3 bg-primary/10 rounded-full">
-                             {badge.icon === 'Leaf' && <Leaf className="h-8 w-8 text-green-500" />}
-                             {badge.icon === 'Droplets' && <Award className="h-8 w-8 text-blue-500" />}
-                           </div>
-                           <p className="font-semibold text-sm">{t(badge.name, 'badges')}</p>
-                           <p className="text-xs text-muted-foreground">{t(badge.description, 'badges')}</p>
-                        </div>
-                    ))}
+                    {profile.gamification.badges.map((badge, index) => {
+                        const IconComponent = badgeIcons[badge.icon] || Leaf;
+                        return (
+                            <div key={index} className="flex flex-col items-center text-center gap-2 p-4 border rounded-lg w-32">
+                               <div className="p-3 bg-primary/10 rounded-full">
+                                 <IconComponent className="h-8 w-8 text-primary" />
+                               </div>
+                               <p className="font-semibold text-sm">{t(badge.name, 'badges')}</p>
+                               <p className="text-xs text-muted-foreground">{t(badge.description, 'badges')}</p>
+                            </div>
+                        )
+                    })}
                 </CardContent>
             </Card>
         </div>

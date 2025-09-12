@@ -264,6 +264,7 @@ const translations: { [key: string]: { [lang: string]: any } } = {
             navAbout: 'About Us',
             navContact: 'Contact',
             navSettings: 'Settings',
+            navRewards: 'Rewards Store',
             headerProfile: 'Profile',
             headerSettings: 'Settings',
             headerLogout: 'Logout',
@@ -279,6 +280,7 @@ const translations: { [key: string]: { [lang: string]: any } } = {
             navAbout: 'ഞങ്ങളെക്കുറിച്ച്',
             navContact: 'ബന്ധപ്പെടുക',
             navSettings: 'ക്രമീകരണങ്ങൾ',
+            navRewards: 'റിവാർഡ് സ്റ്റോർ',
             headerProfile: 'പ്രൊഫൈൽ',
             headerSettings: 'ക്രമീകരണങ്ങൾ',
             headerLogout: 'ലോഗ്ഔട്ട്',
@@ -305,16 +307,20 @@ const translations: { [key: string]: { [lang: string]: any } } = {
     },
     badges: {
         en: {
-            'Eco-Warrior': 'Eco-Warrior',
+            'Soil Saver': 'Soil Saver',
             'Completed 10 soil health tasks': 'Completed 10 soil health tasks',
-            'Water-Saver': 'Water-Saver',
-            'Completed 5 water management tasks': 'Completed 5 water management tasks'
+            'Water Warrior': 'Water Warrior',
+            'Completed 5 water management tasks': 'Completed 5 water management tasks',
+            'Organic Champion': 'Organic Champion',
+            'Completed 5 organic farming tasks': 'Completed 5 organic farming tasks',
         },
         ml: {
-            'Eco-Warrior': 'പരിസ്ഥിതി യോദ്ധാവ്',
+            'Soil Saver': 'മണ്ണ് സംരക്ഷകൻ',
             'Completed 10 soil health tasks': '10 മണ്ണ് ആരോഗ്യ ടാസ്ക്കുകൾ പൂർത്തിയാക്കി',
-            'Water-Saver': 'ജലസംരക്ഷകൻ',
-            'Completed 5 water management tasks': '5 ജലപരിപാലന ടാസ്ക്കുകൾ പൂർത്തിയാക്കി'
+            'Water Warrior': 'ജല യോദ്ധാവ്',
+            'Completed 5 water management tasks': '5 ജലപരിപാലന ടാസ്ക്കുകൾ പൂർത്തിയാക്കി',
+            'Organic Champion': 'ജൈവ ചാമ്പ്യൻ',
+            'Completed 5 organic farming tasks': '5 ജൈവകൃഷി ടാസ്ക്കുകൾ പൂർത്തിയാക്കി',
         }
     },
     docVerification: {
@@ -377,6 +383,66 @@ const translations: { [key: string]: { [lang: string]: any } } = {
             aadhaarNumber: "ആധാർ നമ്പർ",
             dob: "ജനന തീയതി",
             gender: "ലിംഗം"
+        }
+    },
+    rewards: {
+        en: {
+            rewardsStoreTitle: "Rewards Store",
+            rewardsStoreDesc: "Redeem your points for exciting rewards!",
+            points: "Points",
+            redeem: "Redeem",
+            notEnoughPointsTitle: "Not enough points",
+            notEnoughPointsDesc: "You do not have enough points to redeem this reward.",
+            confirmRedemptionTitle: "Confirm Redemption",
+            confirmRedemptionDesc: "Are you sure you want to redeem '{reward_name}' for {points} points?",
+            qrCodeDesc: "Show this QR code at a partner store to claim your reward.",
+            cancel: "Cancel",
+            confirm: "Confirm",
+            rewardRedeemedTitle: "Reward Redeemed!",
+            rewardRedeemedDesc: "You have successfully redeemed:",
+            Discounts: "Discounts",
+            Services: "Services",
+            Products: "Products",
+            Subsidies: "Subsidies",
+            Vouchers: "Vouchers",
+        },
+        ml: {
+            rewardsStoreTitle: "റിവാർഡ് സ്റ്റോർ",
+            rewardsStoreDesc: "നിങ്ങളുടെ പോയിന്റുകൾ ഉപയോഗിച്ച് മികച്ച റിവാർഡുകൾ നേടൂ!",
+            points: "പോയിന്റുകൾ",
+            redeem: "നേടുക",
+            notEnoughPointsTitle: "മതിയായ പോയിന്റുകളില്ല",
+            notEnoughPointsDesc: "ഈ റിവാർഡ് നേടാൻ ആവശ്യമായ പോയിന്റുകൾ നിങ്ങൾക്കില്ല.",
+            confirmRedemptionTitle: "നേട്ടം സ്ഥിരീകരിക്കുക",
+            confirmRedemptionDesc: "{points} പോയിന്റുകൾക്ക് '{reward_name}' നേടാൻ നിങ്ങൾ ആഗ്രഹിക്കുന്നുവെന്ന് ഉറപ്പാണോ?",
+            qrCodeDesc: "നിങ്ങളുടെ റിവാർഡ് ക്ലെയിം ചെയ്യുന്നതിന് പങ്കാളി സ്റ്റോറിൽ ഈ QR കോഡ് കാണിക്കുക.",
+            cancel: "റദ്ദാക്കുക",
+            confirm: "സ്ഥിരീകരിക്കുക",
+            rewardRedeemedTitle: "റിവാർഡ് നേടി!",
+            rewardRedeemedDesc: "നിങ്ങൾ വിജയകരമായി ഇത് നേടിയിരിക്കുന്നു:",
+            Discounts: "ഡിസ്കൗണ്ടുകൾ",
+            Services: "സേവനങ്ങൾ",
+            Products: "ഉൽപ്പന്നങ്ങൾ",
+            Subsidies: "സബ്സിഡികൾ",
+            Vouchers: "വൗച്ചറുകൾ",
+        }
+    },
+    rewards_list: {
+        en: {
+            fertilizer_discount: '50% Fertilizer/Seed Discount',
+            soil_checkup: 'Free Soil Checkup',
+            machinery_rental: '20% Off Machinery Rental',
+            gift_hamper: 'Organic Gift Hamper',
+            solar_subsidy: 'Subsidy on Solar Irrigation Pump',
+            gift_card: '₹200 Farming Shop Gift Card'
+        },
+        ml: {
+            fertilizer_discount: 'വളം/വിത്ത് എന്നിവയ്ക്ക് 50% കിഴിവ്',
+            soil_checkup: 'സൗജന്യ മണ്ണ് പരിശോധന',
+            machinery_rental: 'യന്ത്രങ്ങൾ വാടകയ്ക്ക് 20% കിഴിവ്',
+            gift_hamper: 'ഓർഗാനിക് ഗിഫ്റ്റ് ഹാംപർ',
+            solar_subsidy: 'സോളാർ ഇറിഗേഷൻ പമ്പിന് സബ്സിഡി',
+            gift_card: '₹200 കാർഷിക ഷോപ്പ് ഗിഫ്റ്റ് കാർഡ്'
         }
     }
 };

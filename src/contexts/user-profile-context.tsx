@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, ReactNode } from 'react';
+import { Award, Recycle, Leaf } from 'lucide-react';
 
 // Mock user profile data
 const mockProfile = {
@@ -15,8 +16,9 @@ const mockProfile = {
     levelProgress: 60, // 60%
     pointsToNextLevel: 800,
     badges: [
-      { name: 'Eco-Warrior', description: 'Completed 10 soil health tasks', icon: 'Leaf' },
-      { name: 'Water-Saver', description: 'Completed 5 water management tasks', icon: 'Droplets' },
+      { name: 'Soil Saver', description: 'Completed 10 soil health tasks', icon: 'Leaf' },
+      { name: 'Water Warrior', description: 'Completed 5 water management tasks', icon: 'Droplets' },
+      { name: 'Organic Champion', description: 'Completed 5 organic farming tasks', icon: 'Recycle' },
     ],
   },
 };
@@ -34,7 +36,14 @@ export function UserProfileProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<UserProfile>(mockProfile);
 
   const updateProfile = (newProfileData: Partial<UserProfile>) => {
-    setProfile(prevProfile => ({ ...prevProfile, ...newProfileData }));
+    setProfile(prevProfile => ({
+      ...prevProfile,
+      ...newProfileData,
+      gamification: {
+        ...prevProfile.gamification,
+        ...newProfileData.gamification,
+      }
+    }));
   };
 
   return (

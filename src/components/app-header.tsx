@@ -30,6 +30,7 @@ import Link from 'next/link';
 const getTitleFromPathname = (pathname: string): string => {
   if (pathname === '/dashboard') return 'Dashboard';
   if (pathname.startsWith('/doc-verification')) return 'Document Verification';
+  if (pathname.startsWith('/rewards')) return 'Rewards Store';
   if (pathname.startsWith('/community')) return 'Community';
   if (pathname.startsWith('/blog')) return 'Blog';
   if (pathname.startsWith('/about')) return 'About Us';

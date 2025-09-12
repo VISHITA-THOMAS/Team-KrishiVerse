@@ -10,6 +10,7 @@ import {
   Mail,
   Leaf,
   Settings,
+  Gift,
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -23,6 +24,7 @@ import { Skeleton } from './ui/skeleton';
 const navItems = [
   { href: '/dashboard', icon: Home, label: 'navDashboard' },
   { href: '/doc-verification', icon: FileCheck2, label: 'navDocVerification' },
+  { href: '/rewards', icon: Gift, label: 'navRewards' },
   { href: '/community', icon: Users, label: 'navCommunity' },
   { href: '/blog', icon: BookOpen, label: 'navBlog' },
   { href: '/about', icon: Info, label: 'navAbout' },
