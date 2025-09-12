@@ -1,9 +1,13 @@
+'use client';
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
-import { MessageSquare, ThumbsUp, Share2 } from "lucide-react";
+import { MessageSquare, ThumbsUp, Share2, Volume2 } from "lucide-react";
+import { useSpeech } from "@/hooks/use-speech";
+import { useLanguage } from "@/contexts/language-context";
 
 const posts = [
   {
@@ -31,6 +35,13 @@ const posts = [
 ];
 
 export default function CommunityPage() {
+    const { speak, isSpeaking } = useSpeech();
+    const { language } = useLanguage();
+
+    const handleSpeak = (text: string) => {
+        speak({ text, lang: language });
+    };
+
   return (
     <div className="space-y-6 max-w-3xl mx-auto">
       <Card>
@@ -53,15 +64,21 @@ export default function CommunityPage() {
       <div className="space-y-6">
         {posts.map(post => (
           <Card key={post.id}>
-            <CardHeader className="flex flex-row items-center gap-4">
-              <Avatar>
-                <AvatarImage src={post.avatar} />
-                <AvatarFallback>{post.author.charAt(0)}</AvatarFallback>
-              </Avatar>
-              <div>
-                <p className="font-semibold">{post.author}</p>
-                <p className="text-xs text-muted-foreground">{post.time}</p>
-              </div>
+            <CardHeader className="flex flex-row items-center justify-between">
+                <div className="flex items-center gap-4">
+                    <Avatar>
+                        <AvatarImage src={post.avatar} />
+                        <AvatarFallback>{post.author.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                        <p className="font-semibold">{post.author}</p>
+                        <p className="text-xs text-muted-foreground">{post.time}</p>
+                    </div>
+                </div>
+                <Button variant="outline" size="icon" onClick={() => handleSpeak(`Post by ${post.author}. ${post.content}`)} disabled={isSpeaking}>
+                    <Volume2 className="h-4 w-4" />
+                    <span className="sr-only">Read post</span>
+                </Button>
             </CardHeader>
             <CardContent>
               <p className="mb-4">{post.content}</p>

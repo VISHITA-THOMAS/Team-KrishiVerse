@@ -1,16 +1,43 @@
+'use client';
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Volume2 } from "lucide-react";
+import { useSpeech } from "@/hooks/use-speech";
+import { useLanguage } from "@/contexts/language-context";
 
 export default function ContactsPage() {
+    const { speak, isSpeaking } = useSpeech();
+    const { language } = useLanguage();
+
+    const handleSpeak = () => {
+        const textToSpeak = `
+            Get in Touch. We'd love to hear from you. Please fill out the form or use our contact details.
+            Name. Email. Message.
+            Contact Information.
+            Email: contact@mannova.com.
+            Phone: +91 123 456 7890.
+            Address: 123 AgriTech Park, Bengaluru, India.
+        `;
+        speak({ text: textToSpeak, lang: language });
+    };
+
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <Card>
         <CardHeader>
-          <CardTitle>Get in Touch</CardTitle>
-          <CardDescription>We'd love to hear from you. Please fill out the form or use our contact details.</CardDescription>
+           <div className="flex justify-between items-center">
+            <div>
+              <CardTitle>Get in Touch</CardTitle>
+              <CardDescription>We'd love to hear from you. Please fill out the form or use our contact details.</CardDescription>
+            </div>
+             <Button variant="outline" size="icon" onClick={handleSpeak} disabled={isSpeaking}>
+              <Volume2 className="h-5 w-5" />
+              <span className="sr-only">Read page content</span>
+            </Button>
+          </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">

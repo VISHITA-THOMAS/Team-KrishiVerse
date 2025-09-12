@@ -1,12 +1,43 @@
+'use client';
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { Volume2 } from "lucide-react";
+import { useSpeech } from "@/hooks/use-speech";
+import { useLanguage } from "@/contexts/language-context";
 
 export default function AboutPage() {
+  const { speak, isSpeaking } = useSpeech();
+  const { language } = useLanguage();
+
+  const handleSpeak = () => {
+    const textToSpeak = `
+      About Mannova.
+      Mannova is a revolutionary platform dedicated to empowering farmers through technology, sustainable practices, and community. Our mission is to make farming more profitable, environmentally friendly, and resilient for future generations.
+      Our Vision.
+      We envision a world where every farmer has access to the tools and knowledge needed to thrive. By integrating advanced AI, gamification, and a supportive network, we aim to transform the agricultural landscape one farm at a time.
+      What We Do.
+      Provide gamified tasks to encourage sustainable farming methods.
+      Use AI to verify documents and provide smart farming recommendations.
+      Foster a vibrant community for farmers to share knowledge and support each other.
+      Offer educational resources through our blog and integrated tips.
+    `;
+    speak({ text: textToSpeak, lang: language });
+  };
+
+
   return (
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>About Mannova</CardTitle>
+          <div className="flex justify-between items-center">
+            <CardTitle>About Mannova</CardTitle>
+            <Button variant="outline" size="icon" onClick={handleSpeak} disabled={isSpeaking}>
+              <Volume2 className="h-5 w-5" />
+              <span className="sr-only">Read page content</span>
+            </Button>
+          </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <p>

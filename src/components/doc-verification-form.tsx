@@ -9,8 +9,10 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { verifyDocumentAction } from '@/app/actions';
 import type { VerifyLandDocAuthenticityOutput } from '@/ai/flows/verify-land-doc-authenticity';
-import { Loader2, CheckCircle, XCircle, Upload } from 'lucide-react';
+import { Loader2, CheckCircle, XCircle, Upload, Volume2 } from 'lucide-react';
 import { Progress } from './ui/progress';
+import { useSpeech } from '@/hooks/use-speech';
+import { useLanguage } from '@/contexts/language-context';
 
 export default function DocVerificationForm() {
   const [file, setFile] = useState<File | null>(null);
@@ -18,6 +20,8 @@ export default function DocVerificationForm() {
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<VerifyLandDocAuthenticityOutput | null>(null);
   const { toast } = useToast();
+  const { speak, isSpeaking } = useSpeech();
+  const { language } = useLanguage();
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
@@ -32,6 +36,11 @@ export default function DocVerificationForm() {
       reader.readAsDataURL(selectedFile);
     }
   };
+
+  const handleSpeak = (text: string) => {
+    speak({ text, lang: language });
+  };
+
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -54,6 +63,8 @@ export default function DocVerificationForm() {
       try {
         const verificationResult = await verifyDocumentAction({ photoDataUri });
         setResult(verificationResult);
+        const resultText = `Verification Result: ${verificationResult.isAuthentic ? 'Authentic' : 'Not Authentic'}. Confidence Score: ${(verificationResult.confidenceScore * 100).toFixed(0)}%. AI's Reasoning: ${verificationResult.reason}`;
+        handleSpeak(resultText);
       } catch (error) {
         console.error('Verification failed:', error);
         toast({
@@ -77,10 +88,18 @@ export default function DocVerificationForm() {
     <Card className="w-full max-w-2xl mx-auto">
       <form onSubmit={handleSubmit}>
         <CardHeader>
-          <CardTitle>Land Document Verification</CardTitle>
-          <CardDescription>
-            Upload a photo of your land ownership document. Our AI will analyze it for authenticity.
-          </CardDescription>
+          <div className="flex justify-between items-center">
+            <div>
+                <CardTitle>Land Document Verification</CardTitle>
+                <CardDescription>
+                    Upload a photo of your land ownership document. Our AI will analyze it for authenticity.
+                </CardDescription>
+            </div>
+            <Button variant="outline" size="icon" onClick={() => handleSpeak("Land Document Verification. Upload a photo of your land ownership document. Our AI will analyze it for authenticity.")} disabled={isSpeaking}>
+                <Volume2 className="h-5 w-5" />
+                <span className="sr-only">Read page content</span>
+            </Button>
+          </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">

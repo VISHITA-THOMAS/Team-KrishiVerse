@@ -1,6 +1,11 @@
+'use client';
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
-import { Leaf, Droplets, Recycle, Bug, Sprout } from "lucide-react";
+import { Leaf, Droplets, Recycle, Bug, Sprout, Volume2 } from "lucide-react";
+import { useSpeech } from "@/hooks/use-speech";
+import { useLanguage } from "@/contexts/language-context";
+import { Button } from "@/components/ui/button";
 
 const sustainableMethods = [
   {
@@ -37,6 +42,13 @@ const sustainableMethods = [
 ];
 
 export default function BlogPage() {
+    const { speak, isSpeaking } = useSpeech();
+    const { language } = useLanguage();
+
+    const createSpeakHandler = (text: string) => () => {
+        speak({ text, lang: language });
+    };
+
   return (
     <div className="space-y-8">
       {/* Header Section */}
@@ -48,7 +60,13 @@ export default function BlogPage() {
       {/* Introduction Section */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-2xl">What is Sustainable Farming?</CardTitle>
+            <div className="flex justify-between items-center">
+                <CardTitle className="text-2xl">What is Sustainable Farming?</CardTitle>
+                <Button variant="outline" size="icon" onClick={createSpeakHandler("What is Sustainable Farming? In simple terms, sustainable farming is a way of growing food that is kind to our planet. It means we protect the environment, save water, keep our soil healthy, and ensure that future generations can also farm on this land. It’s about working with nature, not against it.")} disabled={isSpeaking}>
+                    <Volume2 className="h-5 w-5" />
+                    <span className="sr-only">Read section</span>
+                </Button>
+            </div>
         </CardHeader>
         <CardContent className="space-y-4 md:flex md:gap-6 md:items-center">
             <div className="md:w-2/3">
@@ -85,8 +103,14 @@ export default function BlogPage() {
                 <h3 className="text-xl font-semibold">{method.title}</h3>
                 <p className="text-muted-foreground">{method.description}</p>
               </div>
-              <div className="relative w-full md:w-1/3 h-40 rounded-lg overflow-hidden">
-                 <Image src={method.imageUrl} alt={method.title} fill style={{ objectFit: 'cover' }} data-ai-hint={method.imageHint} />
+               <div className="flex flex-col gap-2 items-end">
+                <Button variant="outline" size="icon" onClick={createSpeakHandler(`${method.title}. ${method.description}`)} disabled={isSpeaking}>
+                    <Volume2 className="h-4 w-4" />
+                    <span className="sr-only">Read method</span>
+                </Button>
+                <div className="relative w-full md:w-48 h-40 rounded-lg overflow-hidden">
+                    <Image src={method.imageUrl} alt={method.title} fill style={{ objectFit: 'cover' }} data-ai-hint={method.imageHint} />
+                </div>
               </div>
             </div>
           ))}
@@ -96,7 +120,13 @@ export default function BlogPage() {
       {/* Benefits Section */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-2xl">🌎 Why Sustainable Farming Matters</CardTitle>
+            <div className="flex justify-between items-center">
+                <CardTitle className="text-2xl">🌎 Why Sustainable Farming Matters</CardTitle>
+                 <Button variant="outline" size="icon" onClick={createSpeakHandler("Why Sustainable Farming Matters. Healthier Food: Crops grown without harmful chemicals are better for our health. Better Income for Farmers: It reduces the cost of expensive chemicals and improves soil health, leading to better long-term yields. Improves Soil Fertility: Natural methods make the soil richer and more productive for years to come. Protects Nature: It helps conserve water, reduce pollution, and supports biodiversity.")} disabled={isSpeaking}>
+                    <Volume2 className="h-5 w-5" />
+                    <span className="sr-only">Read section</span>
+                </Button>
+            </div>
         </CardHeader>
         <CardContent>
           <ul className="list-disc list-inside space-y-2 text-muted-foreground">
