@@ -17,6 +17,7 @@ import { Switch } from "@/components/ui/switch";
 import { Leaf, Phone, KeyRound, Fingerprint, Mic, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from '@/contexts/language-context';
+import Link from 'next/link';
 
 export default function LoginPage() {
   const { language, setLanguage, t } = useLanguage();
@@ -51,7 +52,7 @@ export default function LoginPage() {
   const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     if (phone.length !== 10 || !/^\d+$/.test(phone)) {
-      toast({ title: t('invalidPhone'), description: t('invalidPhoneDesc'), variant: 'destructive' });
+      toast({ title: t('invalidPhone', 'login'), description: t('invalidPhoneDesc', 'login'), variant: 'destructive' });
       return;
     }
     setIsLoading(true);
@@ -59,17 +60,17 @@ export default function LoginPage() {
     await new Promise(resolve => setTimeout(resolve, 1000));
     setIsLoading(false);
     setIsOtpSent(true);
-    toast({ title: t('otpSent'), description: t('otpSentDesc').replace('{phone}', phone) });
+    toast({ title: t('otpSent', 'login'), description: t('otpSentDesc', 'login').replace('{phone}', phone) });
   };
   
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!consent) {
-        toast({ title: t('consentRequired'), description: t('consentRequiredDesc'), variant: 'destructive' });
+        toast({ title: t('consentRequired', 'login'), description: t('consentRequiredDesc', 'login'), variant: 'destructive' });
         return;
     }
     if (otp.length !== 4) {
-        toast({ title: t('invalidOtp'), description: t('invalidOtpDesc'), variant: 'destructive' });
+        toast({ title: t('invalidOtp', 'login'), description: t('invalidOtpDesc', 'login'), variant: 'destructive' });
         return;
     }
     setIsLoading(true);
@@ -80,23 +81,23 @@ export default function LoginPage() {
 
     await new Promise(resolve => setTimeout(resolve, 1500));
     setIsLoading(false);
-    toast({ title: t('loginSuccess') });
+    toast({ title: t('loginSuccess', 'login') });
     // Redirect to dashboard
     window.location.href = '/dashboard';
   };
   
   const handleBiometricLogin = async () => {
     if (!consent) {
-        toast({ title: t('consentRequired'), description: t('consentBiometric'), variant: 'destructive' });
+        toast({ title: t('consentRequired', 'login'), description: t('consentBiometric', 'login'), variant: 'destructive' });
         return;
     }
-    toast({ title: t('biometricLogin'), description: t('biometricLoginDesc') });
+    toast({ title: t('biometricLogin', 'login'), description: t('biometricLoginDesc', 'login') });
     // Mock biometric logic
   };
 
   const handleVoiceInstruction = () => {
     if ('speechSynthesis' in window) {
-      const utterance = new SpeechSynthesisUtterance(t('voiceInstruction'));
+      const utterance = new SpeechSynthesisUtterance(t('voiceInstruction', 'login'));
       utterance.lang = language === 'en' ? 'en-US' : 'ml-IN';
       window.speechSynthesis.speak(utterance);
     } else {
@@ -110,9 +111,9 @@ export default function LoginPage() {
       <CardHeader className="text-center">
         <div className="flex justify-center items-center gap-4 mb-2">
             <Leaf className="h-10 w-10 text-primary" />
-            <h1 className="text-2xl font-bold">{t('title')}</h1>
+            <h1 className="text-2xl font-bold">{t('title', 'login')}</h1>
         </div>
-        <CardDescription>{t('description')}</CardDescription>
+        <CardDescription>{t('description', 'login')}</CardDescription>
         <div className="flex items-center justify-center space-x-2 pt-4">
             <span>English</span>
             <Switch
@@ -126,12 +127,12 @@ export default function LoginPage() {
         <form onSubmit={isOtpSent ? handleLogin : handleSendOtp} className="grid gap-6">
           {!isOtpSent ? (
             <div className="grid gap-2">
-              <Label htmlFor="phone" className="text-base">{t('phoneLabel')}</Label>
+              <Label htmlFor="phone" className="text-base">{t('phoneLabel', 'login')}</Label>
               <div className="flex gap-2">
                 <Input
                   id="phone"
                   type="tel"
-                  placeholder={t('phonePlaceholder')}
+                  placeholder={t('phonePlaceholder', 'login')}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   required
@@ -146,12 +147,12 @@ export default function LoginPage() {
           ) : (
             <>
                 <div className="grid gap-2">
-                    <Label htmlFor="otp" className="text-base">{t('otpLabel')}</Label>
+                    <Label htmlFor="otp" className="text-base">{t('otpLabel', 'login')}</Label>
                     <Input
                     id="otp"
                     type="text"
                     inputMode='numeric'
-                    placeholder={t('otpPlaceholder')}
+                    placeholder={t('otpPlaceholder', 'login')}
                     value={otp}
                     onChange={(e) => setOtp(e.target.value)}
                     required
@@ -160,11 +161,11 @@ export default function LoginPage() {
                     />
                 </div>
                  <div className="grid gap-2">
-                    <Label htmlFor="aadhaar" className="text-base">{t('aadhaarLabel')}</Label>
+                    <Label htmlFor="aadhaar" className="text-base">{t('aadhaarLabel', 'login')}</Label>
                     <Input
                     id="aadhaar"
                     type="text"
-                    placeholder={t('aadhaarPlaceholder')}
+                    placeholder={t('aadhaarPlaceholder', 'login')}
                     value={aadhaarId}
                     onChange={(e) => setAadhaarId(e.target.value)}
                     className="h-14 text-lg"
@@ -175,19 +176,25 @@ export default function LoginPage() {
 
           <div className="flex items-start space-x-3">
               <Checkbox id="consent" checked={consent} onCheckedChange={(checked) => setConsent(!!checked)} className="mt-1 h-5 w-5"/>
-              <Label htmlFor="consent" className="text-sm text-muted-foreground">{t('consentLabel')}</Label>
+              <Label htmlFor="consent" className="text-sm text-muted-foreground">{t('consentLabel', 'login')}</Label>
           </div>
           
           <Button type="submit" className="w-full h-14 text-lg" disabled={isLoading}>
-            {isLoading ? <Loader2 className="animate-spin" /> : (isOtpSent ? t('login') : t('sendOtp'))}
+            {isLoading ? <Loader2 className="animate-spin" /> : (isOtpSent ? t('login', 'login') : t('sendOtp', 'login'))}
           </Button>
         </form>
+         <div className="mt-4 text-center text-sm">
+            {t('noAccount', 'login')}{' '}
+            <Link href="/register" className="underline">
+                {t('registerNow', 'login')}
+            </Link>
+          </div>
       </CardContent>
       <CardFooter className="flex-col gap-4">
         {isBiometricAvailable && (
              <Button variant="outline" className="w-full h-14 text-lg" onClick={handleBiometricLogin} disabled={!consent}>
                 <Fingerprint className="mr-2 h-6 w-6" />
-                {t('biometric')}
+                {t('biometric', 'login')}
             </Button>
         )}
       </CardFooter>
