@@ -22,6 +22,8 @@ type Task = {
   points: number;
   category: string;
   crop: string;
+  image: string;
+  imageHint: string;
 };
 
 interface TaskItemProps {
@@ -90,7 +92,16 @@ export default function TaskItem({ task }: TaskItemProps) {
   };
 
   return (
-    <Card>
+    <Card className="flex flex-col">
+      <div className="relative w-full h-40">
+        <Image
+          src={task.image}
+          alt={task.title}
+          fill
+          className="object-cover rounded-t-lg"
+          data-ai-hint={task.imageHint}
+        />
+      </div>
       <CardHeader>
         <div className="flex justify-between items-start">
           <div>
@@ -100,7 +111,7 @@ export default function TaskItem({ task }: TaskItemProps) {
           <Badge variant="secondary" className="whitespace-nowrap">{task.category}</Badge>
         </div>
       </CardHeader>
-      <CardContent>
+      <CardContent className="flex-grow">
         <p className="font-semibold text-primary">{task.points} Points</p>
       </CardContent>
       <CardFooter className="flex justify-end gap-2">
