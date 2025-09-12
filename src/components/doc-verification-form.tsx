@@ -13,6 +13,7 @@ import { Loader2, CheckCircle, XCircle, Upload, Volume2 } from 'lucide-react';
 import { Progress } from './ui/progress';
 import { useSpeech } from '@/hooks/use-speech';
 import { useLanguage } from '@/contexts/language-context';
+import { cn } from '@/lib/utils';
 
 export default function DocVerificationForm() {
   const [file, setFile] = useState<File | null>(null);
@@ -21,7 +22,7 @@ export default function DocVerificationForm() {
   const [result, setResult] = useState<VerifyLandDocAuthenticityOutput | null>(null);
   const { toast } = useToast();
   const { speak, isSpeaking } = useSpeech();
-  const { language } = useLanguage();
+  const { t, language } = useLanguage();
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
@@ -46,8 +47,8 @@ export default function DocVerificationForm() {
     e.preventDefault();
     if (!file) {
       toast({
-        title: 'No file selected',
-        description: 'Please select a document image to verify.',
+        title: t('noFileSelectedTitle', 'docVerification'),
+        description: t('noLandDocFileSelectedDesc', 'docVerification'),
         variant: 'destructive',
       });
       return;
@@ -63,13 +64,13 @@ export default function DocVerificationForm() {
       try {
         const verificationResult = await verifyDocumentAction({ photoDataUri });
         setResult(verificationResult);
-        const resultText = `Verification Result: ${verificationResult.isAuthentic ? 'Authentic' : 'Not Authentic'}. Confidence Score: ${(verificationResult.confidenceScore * 100).toFixed(0)}%. AI's Reasoning: ${verificationResult.reason}`;
+        const resultText = `${t('verificationResult', 'docVerification')}: ${verificationResult.isAuthentic ? t('authentic', 'docVerification') : t('notAuthentic', 'docVerification')}. ${t('confidenceScore', 'docVerification')}: ${(verificationResult.confidenceScore * 100).toFixed(0)}%. ${t('aiReasoning', 'docVerification')}: ${verificationResult.reason}`;
         handleSpeak(resultText);
       } catch (error) {
         console.error('Verification failed:', error);
         toast({
-          title: 'Verification Failed',
-          description: 'An error occurred during document verification.',
+          title: t('verificationFailedTitle', 'docVerification'),
+          description: t('verificationFailedDesc', 'docVerification'),
           variant: 'destructive',
         });
       } finally {
@@ -90,20 +91,20 @@ export default function DocVerificationForm() {
         <CardHeader>
           <div className="flex justify-between items-center">
             <div>
-                <CardTitle>Land Document Verification</CardTitle>
+                <CardTitle>{t('landDocVerificationTitle', 'docVerification')}</CardTitle>
                 <CardDescription>
-                    Upload a photo of your land ownership document. Our AI will analyze it for authenticity.
+                    {t('landDocVerificationDesc', 'docVerification')}
                 </CardDescription>
             </div>
-            <Button variant="outline" size="icon" onClick={() => handleSpeak("Land Document Verification. Upload a photo of your land ownership document. Our AI will analyze it for authenticity.")} disabled={isSpeaking}>
+            <Button variant="outline" size="icon" onClick={() => handleSpeak(t('landDocVerificationDesc', 'docVerification'))} disabled={isSpeaking}>
                 <Volume2 className="h-5 w-5" />
-                <span className="sr-only">Read page content</span>
+                <span className="sr-only">{t('readPageContent', 'docVerification')}</span>
             </Button>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="document-upload">Document Photo</Label>
+            <Label htmlFor="document-upload">{t('landDocPhoto', 'docVerification')}</Label>
             <div className="flex items-center gap-4">
               <Input id="document-upload" type="file" accept="image/*" onChange={handleFileChange} className="flex-grow" />
             </div>
@@ -111,29 +112,29 @@ export default function DocVerificationForm() {
 
           {preview && (
             <div className="relative w-full h-64 border-2 border-dashed rounded-lg flex items-center justify-center">
-              <Image src={preview} alt="Document preview" fill style={{ objectFit: 'contain' }} className="rounded-lg p-2" />
+              <Image src={preview} alt={t('landDocPreviewAlt', 'docVerification')} fill style={{ objectFit: 'contain' }} className="rounded-lg p-2" />
             </div>
           )}
         </CardContent>
         <CardFooter className="flex-col items-start gap-4">
           <Button type="submit" disabled={isLoading || !file} className="w-full sm:w-auto">
             {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}
-            Verify Document
+            {t('verifyDocument', 'docVerification')}
           </Button>
           
-          {isLoading && <p className="text-sm text-muted-foreground">AI is analyzing your document, please wait...</p>}
+          {isLoading && <p className="text-sm text-muted-foreground">{t('aiAnalyzing', 'docVerification')}</p>}
 
           {result && (
             <Card className="w-full bg-secondary">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   {result.isAuthentic ? <CheckCircle className="text-green-500" /> : <XCircle className="text-destructive" />}
-                  Verification Result: {result.isAuthentic ? 'Authentic' : 'Not Authentic'}
+                  {t('verificationResult', 'docVerification')}: {result.isAuthentic ? t('authentic', 'docVerification') : t('notAuthentic', 'docVerification')}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <Label>Confidence Score</Label>
+                  <Label>{t('confidenceScore', 'docVerification')}</Label>
                   <div className="flex items-center gap-2">
                     <Progress value={result.confidenceScore * 100} className="w-full"/>
                     <span className={cn('font-bold', getConfidenceColor(result.confidenceScore))}>
@@ -142,7 +143,7 @@ export default function DocVerificationForm() {
                   </div>
                 </div>
                 <div>
-                  <Label>AI's Reasoning</Label>
+                  <Label>{t('aiReasoning', 'docVerification')}</Label>
                   <p className="text-sm text-muted-foreground p-3 bg-background rounded-md border">{result.reason}</p>
                 </div>
               </CardContent>
