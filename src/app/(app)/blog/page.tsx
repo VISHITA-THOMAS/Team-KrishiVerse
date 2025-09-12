@@ -12,42 +12,42 @@ const sustainableMethods = [
     title: "Organic Fertilizers and Composting",
     description: "Instead of chemical fertilizers, we use natural materials like cow dung, crop waste, and leaves. This enriches the soil, making it healthier and more fertile for a long time.",
     icon: Recycle,
-    imageUrl: "https://picsum.photos/seed/compost/800/600",
+    imageUrl: "https://images.unsplash.com/photo-1593113630424-3863ba97334b?q=80&w=2070&auto=format&fit=crop",
     imageHint: "compost pile"
   },
   {
     title: "Crop Rotation",
     description: "We avoid planting the same crop in the same place every year. Rotating different crops helps return nutrients to the soil and reduces pests and diseases naturally.",
     icon: Sprout,
-    imageUrl: "https://picsum.photos/seed/rotation/800/600",
+    imageUrl: "https://images.unsplash.com/photo-1571164801134-555314a51145?q=80&w=1974&auto=format&fit=crop",
     imageHint: "crop rotation field"
   },
   {
     title: "Rainwater Harvesting & Drip Irrigation",
     description: "Every drop of water is precious. We save rainwater in ponds or tanks and use methods like drip irrigation to give water directly to the plant roots, avoiding wastage.",
     icon: Droplets,
-    imageUrl: "https://picsum.photos/seed/irrigation/800/600",
+    imageUrl: "https://images.unsplash.com/photo-1621258939334-31034255393d?q=80&w=2070&auto=format&fit=crop",
     imageHint: "drip irrigation"
   },
   {
     title: "Integrated Pest Management (IPM)",
     description: "Instead of spraying harmful pesticides, we use natural methods to control pests. This includes using friendly insects, traps, and natural sprays that don't harm the crop or the environment.",
     icon: Bug,
-    imageUrl: "https://picsum.photos/seed/pest/800/600",
+    imageUrl: "https://images.unsplash.com/photo-1588863628794-557c62391219?q=80&w=2070&auto=format&fit=crop",
     imageHint: "natural pest control"
   },
   {
     title: "Mulching and Soil Conservation",
     description: "We cover the soil with a layer of straw or dried leaves (mulch). This protects the soil from heat and wind, keeps it moist, and prevents soil erosion.",
     icon: Leaf,
-    imageUrl: "https://picsum.photos/seed/mulch/800/600",
+    imageUrl: "https://images.unsplash.com/photo-1492496913980-501348b61469?q=80&w=1974&auto=format&fit=crop",
     imageHint: "mulching field"
   },
   {
     title: "Cover Cropping",
     description: "We plant specific crops like legumes or grasses during the off-season. These 'cover crops' protect the soil from erosion, suppress weeds, and add organic matter back into the soil when they are tilled in.",
     icon: Sprout,
-    imageUrl: "https://picsum.photos/seed/covercrop/800/600",
+    imageUrl: "https://images.unsplash.com/photo-1543083321-41399c647895?q=80&w=1974&auto=format&fit=crop",
     imageHint: "cover crops field"
   },
 ];
@@ -88,7 +88,7 @@ export default function BlogPage() {
              <div className="md:w-1/3">
                 <div className="relative w-full h-48 rounded-lg overflow-hidden">
                     <Image 
-                        src="https://picsum.photos/seed/farm-intro/800/600" 
+                        src="https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?q=80&w=1974&auto=format&fit=crop" 
                         alt="A lush green farm"
                         fill
                         style={{ objectFit: 'cover' }}

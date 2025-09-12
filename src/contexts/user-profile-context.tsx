@@ -6,7 +6,7 @@ import { createContext, useContext, useState, ReactNode } from 'react';
 const mockProfile = {
   name: 'R. Kumar',
   farmerId: 'MN-FARM-12345',
-  avatar: 'https://picsum.photos/seed/farmer/100/100',
+  avatar: 'https://images.unsplash.com/photo-1615751072497-5f5169225a1f?q=80&w=1974&auto=format&fit=crop',
   joinDate: 'January 15, 2024',
   gamification: {
     totalPoints: 12530,

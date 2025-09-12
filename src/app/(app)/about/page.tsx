@@ -44,7 +44,7 @@ export default function AboutPage() {
             Mannova is a revolutionary platform dedicated to empowering farmers through technology, sustainable practices, and community. Our mission is to make farming more profitable, environmentally friendly, and resilient for future generations.
           </p>
           <div className="relative w-full h-64 rounded-lg overflow-hidden">
-             <Image src="https://picsum.photos/seed/about/800/400" alt="Sustainable farming" layout="fill" objectFit="cover" data-ai-hint="sustainable farming" />
+             <Image src="https://images.unsplash.com/photo-1560493676-04071c5f467b?q=80&w=1974&auto=format&fit=crop" alt="Sustainable farming" fill objectFit="cover" data-ai-hint="sustainable farming" />
           </div>
           <h3 className="text-xl font-semibold">Our Vision</h3>
           <p>

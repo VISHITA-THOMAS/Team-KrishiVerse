@@ -8,15 +8,16 @@ import { Separator } from "@/components/ui/separator";
 import { MessageSquare, ThumbsUp, Share2, Volume2 } from "lucide-react";
 import { useSpeech } from "@/hooks/use-speech";
 import { useLanguage } from "@/contexts/language-context";
+import Image from "next/image";
 
 const posts = [
   {
     id: 1,
     author: "B. N. Rao",
-    avatar: "https://picsum.photos/seed/user1/40/40",
+    avatar: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=1974&auto=format&fit=crop",
     time: "2 hours ago",
     content: "Just tried the new crop rotation suggestion from Mannova. My soil already feels healthier! Has anyone else seen good results?",
-    image: "https://picsum.photos/seed/post1/600/400",
+    image: "https://images.unsplash.com/photo-15917010532 Siddhartha-Jim?q=80&w=1974&auto=format&fit=crop",
     imageHint: "healthy soil",
     likes: 15,
     comments: 4,
@@ -24,10 +25,10 @@ const posts = [
   {
     id: 2,
     author: "C. Devi",
-    avatar: "https://picsum.photos/seed/user2/40/40",
+    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1961&auto=format&fit=crop",
     time: "5 hours ago",
     content: "Harvested my first batch of organic tomatoes today. The taste is incredible. Thank you to this community for all the tips on composting!",
-    image: "https://picsum.photos/seed/post2/600/400",
+    image: "https://images.unsplash.com/photo-1587049352851-d8a2d141e743?q=80&w=2070&auto=format&fit=crop",
     imageHint: "organic tomatoes",
     likes: 32,
     comments: 8,
@@ -52,7 +53,7 @@ export default function CommunityPage() {
         <CardContent>
           <div className="flex gap-4">
             <Avatar>
-              <AvatarImage src="https://picsum.photos/seed/farmer/40/40" />
+              <AvatarImage src="https://images.unsplash.com/photo-1615751072497-5f5169225a1f?q=80&w=1974&auto=format&fit=crop" />
               <AvatarFallback>MN</AvatarFallback>
             </Avatar>
             <Input placeholder="What's on your mind, farmer?" className="flex-grow"/>
@@ -84,7 +85,7 @@ export default function CommunityPage() {
               <p className="mb-4">{post.content}</p>
               {post.image && (
                  <div className="relative w-full aspect-video rounded-lg overflow-hidden">
-                    <img src={post.image} alt="Post content" className="object-cover w-full h-full" data-ai-hint={post.imageHint} />
+                    <Image src={post.image} alt="Post content" fill className="object-cover" data-ai-hint={post.imageHint} />
                  </div>
               )}
             </CardContent>
