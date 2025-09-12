@@ -7,7 +7,7 @@ export default function DashboardPage() {
     <div className="relative -m-4 lg:-m-6">
       <div 
         className="absolute inset-0 bg-cover bg-center" 
-        style={{backgroundImage: "url('https://images.unsplash.com/photo-1541600384332-234607d653e0?q=80&w=2070&auto=format&fit=crop')", opacity: 0.1}} 
+        style={{backgroundImage: "url('https://picsum.photos/seed/kerala-paddy/1920/1080')", opacity: 0.1}} 
         data-ai-hint="kerala paddy field"
       />
       <div className="relative flex flex-col gap-6 p-4 lg:p-6">
