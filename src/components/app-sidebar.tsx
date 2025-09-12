@@ -15,19 +15,47 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { useLanguage } from '@/contexts/language-context';
+import { generateTipsAction } from '@/app/actions';
+import { useEffect, useState } from 'react';
+import { Skeleton } from './ui/skeleton';
 
 const navItems = [
-  { href: '/dashboard', icon: Home, label: 'Dashboard' },
-  { href: '/doc-verification', icon: FileCheck2, label: 'Doc Verification' },
-  { href: '/community', icon: Users, label: 'Community' },
-  { href: '/blog', icon: BookOpen, label: 'Blog' },
-  { href: '/about', icon: Info, label: 'About Us' },
-  { href: '/contacts', icon: Mail, label: 'Contact' },
-  { href: '/settings', icon: Settings, label: 'Settings' },
+  { href: '/dashboard', icon: Home, label: 'navDashboard' },
+  { href: '/doc-verification', icon: FileCheck2, label: 'navDocVerification' },
+  { href: '/community', icon: Users, label: 'navCommunity' },
+  { href: '/blog', icon: BookOpen, label: 'navBlog' },
+  { href: '/about', icon: Info, label: 'navAbout' },
+  { href: '/contacts', icon: Mail, label: 'navContact' },
+  { href: '/settings', icon: Settings, label: 'navSettings' },
 ];
 
 export default function AppSidebar() {
   const pathname = usePathname();
+  const { t, language } = useLanguage();
+  const [tip, setTip] = useState('');
+  const [loadingTip, setLoadingTip] = useState(true);
+
+  useEffect(() => {
+    async function fetchTip() {
+        setLoadingTip(true);
+        try {
+            const response = await generateTipsAction({
+                cropType: "Paddy", // Example data
+                landType: "Loamy",
+                currentTasks: "Pre-planting",
+            });
+            setTip(response.tip);
+        } catch (error) {
+            console.error("Failed to generate tip:", error);
+            setTip(t('sidebarTipError', 'common'));
+        } finally {
+            setLoadingTip(false);
+        }
+    }
+    fetchTip();
+  }, [t]);
+
 
   return (
     <div className="flex h-full max-h-screen flex-col gap-2 bg-card text-card-foreground">
@@ -51,7 +79,7 @@ export default function AppSidebar() {
               )}
             >
               <item.icon className="h-4 w-4" />
-              {item.label}
+              {t(item.label, 'common')}
             </Link>
           ))}
         </nav>
@@ -59,14 +87,21 @@ export default function AppSidebar() {
       <div className="mt-auto p-4">
         <Card>
           <CardHeader className="p-2 pt-0 md:p-4">
-            <CardTitle>Sustainable Tips</CardTitle>
+            <CardTitle>{t('sidebarTipTitle', 'common')}</CardTitle>
           </CardHeader>
           <CardContent className="p-2 pt-0 md:p-4 md:pt-0">
-            <p className="text-xs text-muted-foreground mb-2">
-              New tips on crop rotation are available. Improve your soil health today!
-            </p>
-            <Button size="sm" className="w-full">
-              Learn More
+             {loadingTip ? (
+                <div className="space-y-2">
+                    <Skeleton className="h-4 w-full" />
+                    <Skeleton className="h-4 w-3/4" />
+                </div>
+            ) : (
+                <p className="text-xs text-muted-foreground mb-2">
+                 {tip}
+                </p>
+            )}
+            <Button size="sm" className="w-full mt-2">
+              {t('sidebarLearnMore', 'common')}
             </Button>
           </CardContent>
         </Card>

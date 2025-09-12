@@ -19,7 +19,7 @@ const SustainableTipsInputSchema = z.object({
 export type SustainableTipsInput = z.infer<typeof SustainableTipsInputSchema>;
 
 const SustainableTipsOutputSchema = z.object({
-  tips: z.string().describe('Personalized sustainable farming tips.'),
+  tip: z.string().describe('A single, short, personalized sustainable farming tip.'),
 });
 export type SustainableTipsOutput = z.infer<typeof SustainableTipsOutputSchema>;
 
@@ -31,13 +31,13 @@ const prompt = ai.definePrompt({
   name: 'sustainableTipsPrompt',
   input: {schema: SustainableTipsInputSchema},
   output: {schema: SustainableTipsOutputSchema},
-  prompt: `You are an expert in sustainable farming practices. Based on the farmer's crop type, land type, and current tasks, provide personalized sustainable farming tips.
+  prompt: `You are an expert in sustainable farming practices. Based on the farmer's crop type, land type, and current tasks, provide one short, personalized, and actionable sustainable farming tip. The tip should be concise and easy to understand.
 
 Crop Type: {{{cropType}}}
 Land Type: {{{landType}}}
 Current Tasks: {{{currentTasks}}}
 
-Tips:`,
+Tip:`,
 });
 
 const generateSustainableTipsFlow = ai.defineFlow(

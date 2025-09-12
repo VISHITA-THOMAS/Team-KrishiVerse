@@ -8,6 +8,7 @@ import {
   validateFarmCropContext,
   ValidateFarmCropContextInput,
 } from '@/ai/flows/validate-farm-crop-context';
+import { generateSustainableTips, SustainableTipsInput } from '@/ai/flows/generate-sustainable-tips';
 
 export async function verifyDocumentAction(
   input: VerifyLandDocAuthenticityInput
@@ -17,4 +18,8 @@ export async function verifyDocumentAction(
 
 export async function validateTaskAction(input: ValidateFarmCropContextInput) {
   return await validateFarmCropContext(input);
+}
+
+export async function generateTipsAction(input: SustainableTipsInput) {
+    return await generateSustainableTips(input);
 }

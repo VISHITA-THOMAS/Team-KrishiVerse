@@ -132,6 +132,68 @@ const translations: { [key: string]: { [lang: string]: any } } = {
             'Test Soil pH': 'മണ്ണിന്റെ പി.എച്ച് പരിശോധിക്കുക',
             'Check if the soil pH is optimal for wheat growth (6.0-7.0).': 'ഗോതമ്പ് വളർച്ചയ്ക്ക് മണ്ണിന്റെ പിഎച്ച് അനുയോജ്യമാണോയെന്ന് പരിശോധിക്കുക (6.0-7.0).',
         }
+    },
+    common: {
+        en: {
+            navDashboard: 'Dashboard',
+            navDocVerification: 'Doc Verification',
+            navCommunity: 'Community',
+            navBlog: 'Blog',
+            navAbout: 'About Us',
+            navContact: 'Contact',
+            navSettings: 'Settings',
+            headerProfile: 'Profile',
+            headerSettings: 'Settings',
+            headerLogout: 'Logout',
+            sidebarTipTitle: 'Sustainable Tip',
+            sidebarLearnMore: 'Learn More',
+            sidebarTipError: 'Could not load a tip right now. Please try again later.'
+        },
+        ml: {
+            navDashboard: 'ഡാഷ്ബോർഡ്',
+            navDocVerification: 'രേഖ പരിശോധന',
+            navCommunity: 'ചർച്ചാവേദി',
+            navBlog: 'ബ്ലോഗ്',
+            navAbout: 'ഞങ്ങളെക്കുറിച്ച്',
+            navContact: 'ബന്ധപ്പെടുക',
+            navSettings: 'ക്രമീകരണങ്ങൾ',
+            headerProfile: 'പ്രൊഫൈൽ',
+            headerSettings: 'ക്രമീകരണങ്ങൾ',
+            headerLogout: 'ലോഗ്ഔട്ട്',
+            sidebarTipTitle: 'സുസ്ഥിരമായ സൂചന',
+            sidebarLearnMore: 'കൂടുതലറിയുക',
+            sidebarTipError: 'ഇപ്പോൾ ഒരു സൂചന ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ദയവായി പിന്നീട് ശ്രമിക്കുക.'
+        }
+    },
+    profile: {
+        en: {
+            profileFarmerId: "Farmer ID",
+            profileJoined: "Joined on",
+            profileGamificationStats: "Gamification Stats",
+            profileLevel: "Level",
+            profilePointsToNextLevel: "points to next level"
+        },
+        ml: {
+            profileFarmerId: "കർഷക ഐഡി",
+            profileJoined: "ചേർന്ന തീയതി",
+            profileGamificationStats: "ഗെയിമിഫിക്കേഷൻ സ്ഥിതിവിവരക്കണക്കുകൾ",
+            profileLevel: "ലെവൽ",
+            profilePointsToNextLevel: "അടുത്ത ലെവലിലേക്ക് പോയിന്റുകൾ"
+        }
+    },
+    badges: {
+        en: {
+            'Eco-Warrior': 'Eco-Warrior',
+            'Completed 10 soil health tasks': 'Completed 10 soil health tasks',
+            'Water-Saver': 'Water-Saver',
+            'Completed 5 water management tasks': 'Completed 5 water management tasks'
+        },
+        ml: {
+            'Eco-Warrior': 'പരിസ്ഥിതി യോദ്ധാവ്',
+            'Completed 10 soil health tasks': '10 മണ്ണ് ആരോഗ്യ ടാസ്ക്കുകൾ പൂർത്തിയാക്കി',
+            'Water-Saver': 'ജലസംരക്ഷകൻ',
+            'Completed 5 water management tasks': '5 ജലപരിപാലന ടാസ്ക്കുകൾ പൂർത്തിയാക്കി'
+        }
     }
 };
 

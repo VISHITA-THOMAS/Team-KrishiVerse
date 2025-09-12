@@ -19,10 +19,13 @@ import {
   AvatarFallback,
   AvatarImage,
 } from '@/components/ui/avatar';
-import { Menu, Leaf } from 'lucide-react';
+import { Menu, User, Settings, LogOut } from 'lucide-react';
 import AppSidebar from './app-sidebar';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Switch } from './ui/switch';
+import { useLanguage } from '@/contexts/language-context';
+import { useUserProfile } from '@/contexts/user-profile-context';
+import Link from 'next/link';
 
 const getTitleFromPathname = (pathname: string): string => {
   if (pathname === '/dashboard') return 'Dashboard';
@@ -31,6 +34,8 @@ const getTitleFromPathname = (pathname: string): string => {
   if (pathname.startsWith('/blog')) return 'Blog';
   if (pathname.startsWith('/about')) return 'About Us';
   if (pathname.startsWith('/contacts')) return 'Contact';
+  if (pathname.startsWith('/settings')) return 'Settings';
+  if (pathname.startsWith('/profile')) return 'My Profile';
   return 'Mannova';
 };
 
@@ -41,7 +46,15 @@ interface AppHeaderProps {
 
 export default function AppHeader({ language, setLanguage }: AppHeaderProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const { t } = useLanguage();
+  const { profile } = useUserProfile();
   const title = getTitleFromPathname(pathname);
+
+  const handleLogout = () => {
+    // Perform logout logic here
+    router.push('/login');
+  };
 
   return (
     <header className="flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6 sticky top-0 z-30">
@@ -74,19 +87,25 @@ export default function AppHeader({ language, setLanguage }: AppHeaderProps) {
           <DropdownMenuTrigger asChild>
             <Button variant="secondary" size="icon" className="rounded-full">
               <Avatar>
-                <AvatarImage src="https://picsum.photos/seed/farmer/40/40" />
-                <AvatarFallback>MN</AvatarFallback>
+                <AvatarImage src={profile.avatar} />
+                <AvatarFallback>{profile.name.charAt(0)}</AvatarFallback>
               </Avatar>
               <span className="sr-only">Toggle user menu</span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuLabel>{profile.name}</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Profile</DropdownMenuItem>
-            <DropdownMenuItem>Settings</DropdownMenuItem>
+            <DropdownMenuItem asChild>
+                <Link href="/profile"><User className="mr-2 h-4 w-4" />{t('headerProfile', 'common')}</Link>
+            </DropdownMenuItem>
+             <DropdownMenuItem asChild>
+              <Link href="/settings"><Settings className="mr-2 h-4 w-4" />{t('headerSettings', 'common')}</Link>
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Logout</DropdownMenuItem>
+            <DropdownMenuItem onClick={handleLogout}>
+                <LogOut className="mr-2 h-4 w-4" />{t('headerLogout', 'common')}
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
