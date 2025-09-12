@@ -22,6 +22,7 @@ import {
 import { Menu, Leaf } from 'lucide-react';
 import AppSidebar from './app-sidebar';
 import { usePathname } from 'next/navigation';
+import { Switch } from './ui/switch';
 
 const getTitleFromPathname = (pathname: string): string => {
   if (pathname === '/dashboard') return 'Dashboard';
@@ -30,16 +31,15 @@ const getTitleFromPathname = (pathname: string): string => {
   if (pathname.startsWith('/blog')) return 'Blog';
   if (pathname.startsWith('/about')) return 'About Us';
   if (pathname.startsWith('/contacts')) return 'Contact';
-  if (pathname.startsWith('/(app)/dashboard')) return 'Dashboard';
-  if (pathname.startsWith('/(app)/doc-verification')) return 'Document Verification';
-  if (pathname.startsWith('/(app)/community')) return 'Community';
-  if (pathname.startsWith('/(app)/blog')) return 'Blog';
-  if (pathname.startsWith('/(app)/about')) return 'About Us';
-  if (pathname.startsWith('/(app)/contacts')) return 'Contact';
   return 'Mannova';
 };
 
-export default function AppHeader() {
+interface AppHeaderProps {
+    language: 'en' | 'ml';
+    setLanguage: (lang: 'en' | 'ml') => void;
+}
+
+export default function AppHeader({ language, setLanguage }: AppHeaderProps) {
   const pathname = usePathname();
   const title = getTitleFromPathname(pathname);
 
@@ -62,6 +62,14 @@ export default function AppHeader() {
       <h1 className="text-lg font-semibold md:text-xl">{title}</h1>
 
       <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4 justify-end">
+        <div className="flex items-center justify-center space-x-2">
+            <span className="text-sm">English</span>
+            <Switch
+              checked={language === 'ml'}
+              onCheckedChange={(checked) => setLanguage(checked ? 'ml' : 'en')}
+            />
+            <span className="text-sm">മലയാളം</span>
+        </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="secondary" size="icon" className="rounded-full">

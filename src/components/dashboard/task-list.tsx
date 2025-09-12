@@ -4,6 +4,7 @@ import { useState } from 'react';
 import TaskItem from './task-item';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useLanguage } from '@/contexts/language-context';
 
 const allTasks = [
   { id: 1, title: 'Check Soil Moisture', description: 'Ensure soil is moist but not waterlogged.', points: 10, category: 'Soil Health', crop: 'Paddy' },
@@ -17,26 +18,33 @@ const allTasks = [
 ];
 
 const crops = ['Paddy', 'Vegetables', 'Wheat'];
+const cropTranslations: { [key: string]: { [lang: string]: string } } = {
+  Paddy: { en: 'Paddy', ml: 'നെല്ല്' },
+  Vegetables: { en: 'Vegetables', ml: 'പച്ചക്കറികൾ' },
+  Wheat: { en: 'Wheat', ml: 'ഗോതമ്പ്' },
+};
+
 
 export default function TaskList() {
   const [selectedCrop, setSelectedCrop] = useState('Paddy');
+  const { language, t } = useLanguage();
   const filteredTasks = allTasks.filter(task => task.crop === selectedCrop);
 
   return (
     <Card>
       <CardHeader>
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-          <CardTitle>Today's Tasks</CardTitle>
+          <CardTitle>{t('todaysTasks', 'dashboard')}</CardTitle>
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium">Crop:</span>
+            <span className="text-sm font-medium">{t('crop', 'dashboard')}:</span>
             <Select value={selectedCrop} onValueChange={setSelectedCrop}>
               <SelectTrigger className="w-[180px]">
-                <SelectValue placeholder="Select a crop" />
+                <SelectValue placeholder={t('selectCrop', 'dashboard')} />
               </SelectTrigger>
               <SelectContent>
                 {crops.map(crop => (
                   <SelectItem key={crop} value={crop}>
-                    {crop}
+                    {cropTranslations[crop][language]}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -52,7 +60,7 @@ export default function TaskList() {
             ))}
           </div>
         ) : (
-          <p className="text-center text-muted-foreground py-8">No tasks for the selected crop today.</p>
+          <p className="text-center text-muted-foreground py-8">{t('noTasks', 'dashboard')}</p>
         )}
       </CardContent>
     </Card>

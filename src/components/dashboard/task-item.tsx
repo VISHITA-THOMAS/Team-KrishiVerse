@@ -13,6 +13,7 @@ import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { validateTaskAction } from '@/app/actions';
 import type { ValidateFarmCropContextOutput } from '@/ai/flows/validate-farm-crop-context';
+import { useLanguage } from '@/contexts/language-context';
 
 type Task = {
   id: number;
@@ -29,6 +30,7 @@ interface TaskItemProps {
 
 export default function TaskItem({ task }: TaskItemProps) {
   const { speak, isSpeaking } = useSpeech();
+  const { language, t } = useLanguage();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -36,8 +38,11 @@ export default function TaskItem({ task }: TaskItemProps) {
   const [result, setResult] = useState<ValidateFarmCropContextOutput | null>(null);
   const { toast } = useToast();
 
+  const translatedTitle = t(task.title, 'tasks');
+  const translatedDesc = t(task.description, 'tasks');
+
   const handleSpeak = () => {
-    speak({ text: `${task.title}. ${task.description}. This task is worth ${task.points} points.` });
+    speak({ text: `${translatedTitle}. ${translatedDesc}. This task is worth ${task.points} points.`, lang: language });
   };
   
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -89,8 +94,8 @@ export default function TaskItem({ task }: TaskItemProps) {
       <CardHeader>
         <div className="flex justify-between items-start">
           <div>
-            <CardTitle className="text-lg">{task.title}</CardTitle>
-            <CardDescription>{task.description}</CardDescription>
+            <CardTitle className="text-lg">{translatedTitle}</CardTitle>
+            <CardDescription>{translatedDesc}</CardDescription>
           </div>
           <Badge variant="secondary" className="whitespace-nowrap">{task.category}</Badge>
         </div>
@@ -112,7 +117,7 @@ export default function TaskItem({ task }: TaskItemProps) {
           </DialogTrigger>
           <DialogContent className="sm:max-w-[425px]">
             <DialogHeader>
-              <DialogTitle>Upload Proof for: {task.title}</DialogTitle>
+              <DialogTitle>Upload Proof for: {translatedTitle}</DialogTitle>
               <DialogDescription>
                 Upload a photo from your field as proof of task completion. You can use your camera or upload a file.
               </DialogDescription>

@@ -1,5 +1,5 @@
-import AppLayout from '@/components/app-layout';
+import AppLayoutClient from '@/components/app-layout-client';
 
 export default function Layout({children}: {children: React.ReactNode}) {
-  return <AppLayout>{children}</AppLayout>;
+  return <AppLayoutClient>{children}</AppLayoutClient>;
 }

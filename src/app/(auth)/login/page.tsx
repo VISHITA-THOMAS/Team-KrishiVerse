@@ -16,9 +16,10 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Switch } from "@/components/ui/switch";
 import { Leaf, Phone, KeyRound, Fingerprint, Mic, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from '@/contexts/language-context';
 
 export default function LoginPage() {
-  const [language, setLanguage] = useState('en');
+  const { language, setLanguage, t } = useLanguage();
   const [phone, setPhone] = useState('');
   const [otp, setOtp] = useState('');
   const [aadhaarId, setAadhaarId] = useState('');
@@ -47,29 +48,10 @@ export default function LoginPage() {
     );
   }, []);
 
-  const t = (key: string) => {
-    const translations: { [key: string]: { [lang: string]: string } } = {
-        title: { en: 'Mannova – Growing Together Sustainably', ml: 'മന്നോവ – ഒരുമിച്ച് സുസ്ഥിരമായി വളരാം' },
-        description: { en: 'Login using your phone number and OTP.', ml: 'നിങ്ങളുടെ ഫോൺ നമ്പറും OTP-യും ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക.' },
-        phoneLabel: { en: 'Phone Number', ml: 'ഫോൺ നമ്പർ' },
-        phonePlaceholder: { en: 'Enter your 10-digit phone number', ml: 'നിങ്ങളുടെ 10 അക്ക ഫോൺ നമ്പർ നൽകുക' },
-        sendOtp: { en: 'Send OTP', ml: 'OTP അയയ്‌ക്കുക' },
-        otpLabel: { en: 'Enter OTP', ml: 'OTP നൽകുക' },
-        otpPlaceholder: { en: 'Enter 4-digit OTP', ml: '4 അക്ക OTP നൽകുക' },
-        aadhaarLabel: { en: 'Aadhaar / Kisan ID (Optional)', ml: 'ആധാർ / കിസാൻ ഐഡി (ഓപ്ഷണൽ)' },
-        aadhaarPlaceholder: { en: 'Enter your ID number', ml: 'നിങ്ങളുടെ ഐഡി നമ്പർ നൽകുക' },
-        consentLabel: { en: 'I agree that Mannova will use my data only for farming benefits and government schemes.', ml: 'കർഷകർക്കുള്ള ആനുകൂല്യങ്ങൾക്കും സർക്കാർ പദ്ധതികൾക്കും വേണ്ടി മാത്രം മന്നോവ എന്റെ ഡാറ്റ ഉപയോഗിക്കുമെന്ന് ഞാൻ സമ്മതിക്കുന്നു.' },
-        login: { en: 'Login', ml: 'ലോഗിൻ ചെയ്യുക' },
-        biometric: { en: 'Login with Fingerprint', ml: 'വിരലടയാളം ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക' },
-        voiceInstruction: { en: 'Please enter your phone number.', ml: 'ദയവായി നിങ്ങളുടെ ഫോൺ നമ്പർ നൽകുക.' }
-    };
-    return translations[key][language];
-  };
-
   const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     if (phone.length !== 10 || !/^\d+$/.test(phone)) {
-      toast({ title: language === 'en' ? "Invalid Phone Number" : "തെറ്റായ ഫോൺ നമ്പർ", description: language === 'en' ? "Please enter a valid 10-digit number." : "ദയവായി 10 അക്ക നമ്പർ നൽകുക.", variant: 'destructive' });
+      toast({ title: t('invalidPhone'), description: t('invalidPhoneDesc'), variant: 'destructive' });
       return;
     }
     setIsLoading(true);
@@ -77,17 +59,17 @@ export default function LoginPage() {
     await new Promise(resolve => setTimeout(resolve, 1000));
     setIsLoading(false);
     setIsOtpSent(true);
-    toast({ title: language === 'en' ? "OTP Sent" : "OTP അയച്ചു", description: language === 'en' ? `An OTP has been sent to ${phone}.` : `${phone} എന്ന നമ്പറിലേക്ക് ഒരു OTP അയച്ചിട്ടുണ്ട്.` });
+    toast({ title: t('otpSent'), description: t('otpSentDesc').replace('{phone}', phone) });
   };
   
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!consent) {
-        toast({ title: language === 'en' ? "Consent Required" : "സമ്മതം ആവശ്യമാണ്", description: language === 'en' ? "Please agree to the terms to continue." : "തുടരാൻ ദയവായി നിബന്ധനകൾ അംഗീകരിക്കുക.", variant: 'destructive' });
+        toast({ title: t('consentRequired'), description: t('consentRequiredDesc'), variant: 'destructive' });
         return;
     }
     if (otp.length !== 4) {
-        toast({ title: language === 'en' ? "Invalid OTP" : "തെറ്റായ ഒ.ടി.പി", description: language === 'en' ? "Please enter the 4-digit OTP." : "ദയവായി 4 അക്ക OTP നൽകുക.", variant: 'destructive' });
+        toast({ title: t('invalidOtp'), description: t('invalidOtpDesc'), variant: 'destructive' });
         return;
     }
     setIsLoading(true);
@@ -98,17 +80,17 @@ export default function LoginPage() {
 
     await new Promise(resolve => setTimeout(resolve, 1500));
     setIsLoading(false);
-    toast({ title: language === 'en' ? "Login Successful" : "ലോഗിൻ വിജയിച്ചു" });
+    toast({ title: t('loginSuccess') });
     // Redirect to dashboard
     window.location.href = '/dashboard';
   };
   
   const handleBiometricLogin = async () => {
     if (!consent) {
-        toast({ title: language === 'en' ? "Consent Required" : "സമ്മതം ആവശ്യമാണ്", description: language === 'en' ? "Please agree to the terms to use biometric login." : "ബയോമെട്രിക് ലോഗിൻ ഉപയോഗിക്കുന്നതിന് ദയവായി നിബന്ധനകൾ അംഗീകരിക്കുക.", variant: 'destructive' });
+        toast({ title: t('consentRequired'), description: t('consentBiometric'), variant: 'destructive' });
         return;
     }
-    toast({ title: language === 'en' ? "Biometric Login" : "ബയോമെട്രിക് ലോഗിൻ", description: language === 'en' ? "Please use your fingerprint or face to log in." : "ലോഗിൻ ചെയ്യാൻ നിങ്ങളുടെ വിരലടയാളം അല്ലെങ്കിൽ മുഖം ഉപയോഗിക്കുക." });
+    toast({ title: t('biometricLogin'), description: t('biometricLoginDesc') });
     // Mock biometric logic
   };
 

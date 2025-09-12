@@ -1,22 +1,25 @@
+'use client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useLanguage } from '@/contexts/language-context';
 import { Star, Award, Trophy, Leaf, Droplets, Recycle } from 'lucide-react';
 
 export default function GamificationStats() {
+  const { t } = useLanguage();
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">Total Points</CardTitle>
+          <CardTitle className="text-sm font-medium">{t('totalPoints', 'dashboard')}</CardTitle>
           <Star className="h-4 w-4 text-muted-foreground" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">12,530</div>
-          <p className="text-xs text-muted-foreground">+2,012 this month</p>
+          <p className="text-xs text-muted-foreground">{t('thisMonth', 'dashboard').replace('{points}', '2,012')}</p>
         </CardContent>
       </Card>
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">Badges Earned</CardTitle>
+          <CardTitle className="text-sm font-medium">{t('badgesEarned', 'dashboard')}</CardTitle>
           <Award className="h-4 w-4 text-muted-foreground" />
         </CardHeader>
         <CardContent>
@@ -26,23 +29,23 @@ export default function GamificationStats() {
                <Droplets className="h-8 w-8 text-blue-500 bg-background rounded-full p-1 border-2 border-primary" title="Water Warrior"/>
                <Recycle className="h-8 w-8 text-yellow-500 bg-background rounded-full p-1 border-2 border-primary" title="Compost King"/>
             </div>
-             <p className="text-sm text-muted-foreground mt-2">+2 more</p>
+             <p className="text-sm text-muted-foreground mt-2">{t('more', 'dashboard').replace('{count}', '2')}</p>
           </div>
         </CardContent>
       </Card>
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">Leaderboard Rank</CardTitle>
+          <CardTitle className="text-sm font-medium">{t('leaderboardRank', 'dashboard')}</CardTitle>
           <Trophy className="h-4 w-4 text-muted-foreground" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">#7</div>
-          <p className="text-xs text-muted-foreground">Top 5% in your district</p>
+          <p className="text-xs text-muted-foreground">{t('topPercent', 'dashboard').replace('{percent}', '5')}</p>
         </CardContent>
       </Card>
        <Card className="bg-primary text-primary-foreground">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">Active Challenge</CardTitle>
+          <CardTitle className="text-sm font-medium">{t('activeChallenge', 'dashboard')}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-lg font-bold">Water Savers Week</div>

@@ -1,0 +1,161 @@
+'use client';
+
+import { createContext, useContext, useState, ReactNode } from 'react';
+
+type Language = 'en' | 'ml';
+
+interface LanguageContextType {
+  language: Language;
+  setLanguage: (language: Language) => void;
+  t: (key: string, section?: string) => string;
+}
+
+const translations: { [key: string]: { [lang: string]: any } } = {
+    login: {
+        en: {
+            title: 'Mannova – Growing Together Sustainably',
+            description: 'Login using your phone number and OTP.',
+            phoneLabel: 'Phone Number',
+            phonePlaceholder: 'Enter your 10-digit phone number',
+            sendOtp: 'Send OTP',
+            otpLabel: 'Enter OTP',
+            otpPlaceholder: 'Enter 4-digit OTP',
+            aadhaarLabel: 'Aadhaar / Kisan ID (Optional)',
+            aadhaarPlaceholder: 'Enter your ID number',
+            consentLabel: 'I agree that Mannova will use my data only for farming benefits and government schemes.',
+            login: 'Login',
+            biometric: 'Login with Fingerprint',
+            voiceInstruction: 'Please enter your phone number.',
+            invalidPhone: "Invalid Phone Number",
+            invalidPhoneDesc: "Please enter a valid 10-digit number.",
+            otpSent: "OTP Sent",
+            otpSentDesc: "An OTP has been sent to {phone}.",
+            consentRequired: "Consent Required",
+            consentRequiredDesc: "Please agree to the terms to continue.",
+            invalidOtp: "Invalid OTP",
+            invalidOtpDesc: "Please enter the 4-digit OTP.",
+            consentBiometric: "Please agree to the terms to use biometric login.",
+            biometricLogin: "Biometric Login",
+            biometricLoginDesc: "Please use your fingerprint or face to log in.",
+            loginSuccess: "Login Successful"
+        },
+        ml: {
+            title: 'മന്നോവ – ഒരുമിച്ച് സുസ്ഥിരമായി വളരാം',
+            description: 'നിങ്ങളുടെ ഫോൺ നമ്പറും OTP-യും ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക.',
+            phoneLabel: 'ഫോൺ നമ്പർ',
+            phonePlaceholder: 'നിങ്ങളുടെ 10 അക്ക ഫോൺ നമ്പർ നൽകുക',
+            sendOtp: 'OTP അയയ്‌ക്കുക',
+            otpLabel: 'OTP നൽകുക',
+            otpPlaceholder: '4 അക്ക OTP നൽകുക',
+            aadhaarLabel: 'ആധാർ / കിസാൻ ഐഡി (ഓപ്ഷണൽ)',
+            aadhaarPlaceholder: 'നിങ്ങളുടെ ഐഡി നമ്പർ നൽകുക',
+            consentLabel: 'കർഷകർക്കുള്ള ആനുകൂല്യങ്ങൾക്കും സർക്കാർ പദ്ധതികൾക്കും വേണ്ടി മാത്രം മന്നോവ എന്റെ ഡാറ്റ ഉപയോഗിക്കുമെന്ന് ഞാൻ സമ്മതിക്കുന്നു.',
+            login: 'ലോഗിൻ ചെയ്യുക',
+            biometric: 'വിരലടയാളം ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക',
+            voiceInstruction: 'ദയവായി നിങ്ങളുടെ ഫോൺ നമ്പർ നൽകുക.',
+            invalidPhone: "തെറ്റായ ഫോൺ നമ്പർ",
+            invalidPhoneDesc: "ദയവായി 10 അക്ക നമ്പർ നൽകുക.",
+            otpSent: "OTP അയച്ചു",
+            otpSentDesc: "{phone} എന്ന നമ്പറിലേക്ക് ഒരു OTP അയച്ചിട്ടുണ്ട്.",
+            consentRequired: "സമ്മതം ആവശ്യമാണ്",
+            consentRequiredDesc: "തുടരാൻ ദയവായി നിബന്ധനകൾ അംഗീകരിക്കുക.",
+            invalidOtp: "തെറ്റായ ഒ.ടി.പി",
+            invalidOtpDesc: "ദയവായി 4 അക്ക OTP നൽകുക.",
+            consentBiometric: "ബയോമെട്രിക് ലോഗിൻ ഉപയോഗിക്കുന്നതിന് ദയവായി നിബന്ധനകൾ അംഗീകരിക്കുക.",
+            biometricLogin: "ബയോമെട്രിക് ലോഗിൻ",
+            biometricLoginDesc: "ലോഗിൻ ചെയ്യാൻ നിങ്ങളുടെ വിരലടയാളം അല്ലെങ്കിൽ മുഖം ഉപയോഗിക്കുക.",
+            loginSuccess: "ലോഗിൻ വിജയിച്ചു"
+        }
+    },
+    dashboard: {
+        en: {
+            totalPoints: "Total Points",
+            thisMonth: "+{points} this month",
+            badgesEarned: "Badges Earned",
+            more: "+{count} more",
+            leaderboardRank: "Leaderboard Rank",
+            topPercent: "Top {percent}% in your district",
+            activeChallenge: "Active Challenge",
+            todaysTasks: "Today's Tasks",
+            crop: "Crop",
+            selectCrop: "Select a crop",
+            noTasks: "No tasks for the selected crop today."
+        },
+        ml: {
+            totalPoints: "ആകെ പോയിന്റുകൾ",
+            thisMonth: "+{points} ഈ മാസം",
+            badgesEarned: "നേടിയ ബാഡ്ജുകൾ",
+            more: "+{count} കൂടുതൽ",
+            leaderboardRank: "ലീഡർബോർഡ് റാങ്ക്",
+            topPercent: "നിങ്ങളുടെ ജില്ലയിൽ മികച്ച {percent}%",
+            activeChallenge: "സജീവമായ ചലഞ്ച്",
+            todaysTasks: "ഇന്നത്തെ ടാസ്ക്കുകൾ",
+            crop: "വിള",
+            selectCrop: "ഒരു വിള തിരഞ്ഞെടുക്കുക",
+            noTasks: "തിരഞ്ഞെടുത്ത വിളയ്ക്ക് ഇന്ന് ടാസ്‌ക്കുകളൊന്നുമില്ല."
+        }
+    },
+    tasks: {
+        en: {
+            'Check Soil Moisture': 'Check Soil Moisture',
+            'Ensure soil is moist but not waterlogged.': 'Ensure soil is moist but not waterlogged.',
+            'Apply Organic Fertilizer': 'Apply Organic Fertilizer',
+            'Use compost or manure to enrich the soil.': 'Use compost or manure to enrich the soil.',
+            'Scout for Pests': 'Scout for Pests',
+            'Look for common pests like stem borers.': 'Look for common pests like stem borers.',
+            'Repair Irrigation Drip Lines': 'Repair Irrigation Drip Lines',
+            'Check for leaks and clogs to conserve water.': 'Check for leaks and clogs to conserve water.',
+            'Add Mulch Layer': 'Add Mulch Layer',
+            'Apply a layer of straw or leaves to retain moisture.': 'Apply a layer of straw or leaves to retain moisture.',
+            'Prune Lower Leaves': 'Prune Lower Leaves',
+            'Improve air circulation to prevent fungal diseases.': 'Improve air circulation to prevent fungal diseases.',
+            'Prepare Land for Planting': 'Prepare Land for Planting',
+            'Plow and level the field for the upcoming season.': 'Plow and level the field for the upcoming season.',
+            'Test Soil pH': 'Test Soil pH',
+            'Check if the soil pH is optimal for wheat growth (6.0-7.0).': 'Check if the soil pH is optimal for wheat growth (6.0-7.0).',
+        },
+        ml: {
+            'Check Soil Moisture': 'മണ്ണിലെ ഈർപ്പം പരിശോധിക്കുക',
+            'Ensure soil is moist but not waterlogged.': 'മണ്ണ് ഈർപ്പമുള്ളതാണെന്നും എന്നാൽ വെള്ളം കെട്ടിനിൽക്കുന്നില്ലെന്നും ഉറപ്പാക്കുക.',
+            'Apply Organic Fertilizer': 'ജൈവവളം പ്രയോഗിക്കുക',
+            'Use compost or manure to enrich the soil.': ' മണ്ണിനെ സമ്പുഷ്ടമാക്കാൻ കമ്പോസ്റ്റോ ചാണകമോ ഉപയോഗിക്കുക.',
+            'Scout for Pests': 'കീടങ്ങളെ കണ്ടെത്തുക',
+            'Look for common pests like stem borers.': 'തണ്ടുതുരപ്പൻ പോലുള്ള സാധാരണ കീടങ്ങളെ കണ്ടെത്തുക.',
+            'Repair Irrigation Drip Lines': 'ഡ്രിപ്പ് ലൈനുകൾ നന്നാക്കുക',
+            'Check for leaks and clogs to conserve water.': 'വെള്ളം സംരക്ഷിക്കാൻ ചോർച്ചകളും തടസ്സങ്ങളും പരിശോധിക്കുക.',
+            'Add Mulch Layer': 'പുതയിടുക',
+            'Apply a layer of straw or leaves to retain moisture.': 'ഈർപ്പം നിലനിർത്താൻ വൈക്കോലിന്റെയോ ഇലകളുടെയോ ഒരു പാളി പ്രയോഗിക്കുക.',
+            'Prune Lower Leaves': 'താഴത്തെ ഇലകൾ മുറിക്കുക',
+            'Improve air circulation to prevent fungal diseases.': 'ഫംഗസ് രോഗങ്ങൾ തടയാൻ വായുസഞ്ചാരം മെച്ചപ്പെടുത്തുക.',
+            'Prepare Land for Planting': 'നടീലിനായി നിലമൊരുക്കുക',
+            'Plow and level the field for the upcoming season.': 'വരുന്ന സീസണിനായി വയൽ ഉഴുതു നിരപ്പാക്കുക.',
+            'Test Soil pH': 'മണ്ണിന്റെ പി.എച്ച് പരിശോധിക്കുക',
+            'Check if the soil pH is optimal for wheat growth (6.0-7.0).': 'ഗോതമ്പ് വളർച്ചയ്ക്ക് മണ്ണിന്റെ പിഎച്ച് അനുയോജ്യമാണോയെന്ന് പരിശോധിക്കുക (6.0-7.0).',
+        }
+    }
+};
+
+
+const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [language, setLanguage] = useState<Language>('en');
+
+  const t = (key: string, section: string = 'login') => {
+    return translations[section]?.[language]?.[key] || key;
+  };
+
+  return (
+    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+}
+
+export function useLanguage() {
+  const context = useContext(LanguageContext);
+  if (context === undefined) {
+    throw new Error('useLanguage must be used within a LanguageProvider');
+  }
+  return context;
+}
