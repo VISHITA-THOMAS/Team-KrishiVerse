@@ -100,7 +100,7 @@ export default function TaskItem({ task, onTaskComplete, isCompleted }: TaskItem
           <CheckCircle className="h-5 w-5" />
         </div>
       )}
-      <div className="w-full h-40">
+      <div className="relative w-full h-40">
         <Image
           src={task.image}
           alt={task.title}
