@@ -36,7 +36,7 @@ const getTitleFromPathname = (pathname: string): string => {
   if (pathname.startsWith('/(app)/blog')) return 'Blog';
   if (pathname.startsWith('/(app)/about')) return 'About Us';
   if (pathname.startsWith('/(app)/contacts')) return 'Contact';
-  return 'AgriGain';
+  return 'Mannova';
 };
 
 export default function AppHeader() {
@@ -67,7 +67,7 @@ export default function AppHeader() {
             <Button variant="secondary" size="icon" className="rounded-full">
               <Avatar>
                 <AvatarImage src="https://picsum.photos/seed/farmer/40/40" />
-                <AvatarFallback>AG</AvatarFallback>
+                <AvatarFallback>MN</AvatarFallback>
               </Avatar>
               <span className="sr-only">Toggle user menu</span>
             </Button>

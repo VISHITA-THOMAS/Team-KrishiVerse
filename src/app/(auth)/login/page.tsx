@@ -19,7 +19,7 @@ export default function LoginPage() {
         <div className="mb-2 flex justify-center">
            <Leaf className="h-8 w-8 text-primary" />
         </div>
-        <CardTitle className="text-2xl">Welcome to AgriGain</CardTitle>
+        <CardTitle className="text-2xl">Welcome to Mannova</CardTitle>
         <CardDescription>Enter your credentials to access your account.</CardDescription>
       </CardHeader>
       <CardContent>

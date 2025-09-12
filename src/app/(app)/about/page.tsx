@@ -6,11 +6,11 @@ export default function AboutPage() {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>About AgriGain</CardTitle>
+          <CardTitle>About Mannova</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <p>
-            AgriGain is a revolutionary platform dedicated to empowering farmers through technology, sustainable practices, and community. Our mission is to make farming more profitable, environmentally friendly, and resilient for future generations.
+            Mannova is a revolutionary platform dedicated to empowering farmers through technology, sustainable practices, and community. Our mission is to make farming more profitable, environmentally friendly, and resilient for future generations.
           </p>
           <div className="relative w-full h-64 rounded-lg overflow-hidden">
              <Image src="https://picsum.photos/seed/about/800/400" alt="Sustainable farming" layout="fill" objectFit="cover" data-ai-hint="sustainable farming" />

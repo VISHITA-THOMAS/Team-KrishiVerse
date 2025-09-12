@@ -19,7 +19,7 @@ const blogPosts = [
   {
     id: "blog-3",
     title: "A Farmer's Success: How Gamification Changed My Farm",
-    description: "Read a success story from one of our community members on how AgriGain's task system boosted their yield and sustainability.",
+    description: "Read a success story from one of our community members on how Mannova's task system boosted their yield and sustainability.",
   },
   {
     id: "blog-4",

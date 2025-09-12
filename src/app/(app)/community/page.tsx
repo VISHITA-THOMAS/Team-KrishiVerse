@@ -11,7 +11,7 @@ const posts = [
     author: "B. N. Rao",
     avatar: "https://picsum.photos/seed/user1/40/40",
     time: "2 hours ago",
-    content: "Just tried the new crop rotation suggestion from AgriGain. My soil already feels healthier! Has anyone else seen good results?",
+    content: "Just tried the new crop rotation suggestion from Mannova. My soil already feels healthier! Has anyone else seen good results?",
     image: "https://picsum.photos/seed/post1/600/400",
     imageHint: "healthy soil",
     likes: 15,
@@ -42,7 +42,7 @@ export default function CommunityPage() {
           <div className="flex gap-4">
             <Avatar>
               <AvatarImage src="https://picsum.photos/seed/farmer/40/40" />
-              <AvatarFallback>AG</AvatarFallback>
+              <AvatarFallback>MN</AvatarFallback>
             </Avatar>
             <Input placeholder="What's on your mind, farmer?" className="flex-grow"/>
             <Button>Post</Button>
@@ -83,7 +83,7 @@ export default function CommunityPage() {
                 <Share2 className="h-4 w-4"/> Share
               </Button>
             </CardFooter>
-          </Card>>
+          </Card>
         ))}
       </div>
     </div>

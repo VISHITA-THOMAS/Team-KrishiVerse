@@ -11,7 +11,7 @@ const ptSans = PT_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'AgriGain',
+  title: 'Mannova',
   description: 'Sustainable Farming, Gamified.',
 };
 
