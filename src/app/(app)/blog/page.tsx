@@ -1,71 +1,117 @@
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Leaf, Droplets, Recycle, Bug, Sprout } from "lucide-react";
 
-const blogPosts = [
+const sustainableMethods = [
   {
-    id: "blog-1",
-    title: "The Future is Green: Embracing Sustainable Agriculture",
-    description: "Discover how modern techniques and a return to nature can create a more resilient and profitable farming future.",
+    title: "Organic Fertilizers and Composting",
+    description: "Instead of chemical fertilizers, we use natural materials like cow dung, crop waste, and leaves. This enriches the soil, making it healthier and more fertile for a long time.",
+    icon: Recycle,
+    imageUrl: "https://picsum.photos/seed/compost/800/600",
+    imageHint: "compost pile"
   },
   {
-    id: "blog-2",
-    title: "Healthy Soil, Healthy Planet: A Guide to Soil Conservation",
-    description: "Learn the fundamentals of soil health and why it's the most critical asset for any farmer.",
+    title: "Crop Rotation",
+    description: "We avoid planting the same crop in the same place every year. Rotating different crops helps return nutrients to the soil and reduces pests and diseases naturally.",
+    imageUrl: "https://picsum.photos/seed/rotation/800/600",
+    imageHint: "crop rotation field"
   },
   {
-    id: "blog-3",
-    title: "A Farmer's Success: How Gamification Changed My Farm",
-    description: "Read a success story from one of our community members on how Mannova's task system boosted their yield and sustainability.",
+    title: "Rainwater Harvesting & Drip Irrigation",
+    description: "Every drop of water is precious. We save rainwater in ponds or tanks and use methods like drip irrigation to give water directly to the plant roots, avoiding wastage.",
+    imageUrl: "https://picsum.photos/seed/irrigation/800/600",
+    imageHint: "drip irrigation"
   },
   {
-    id: "blog-4",
-    title: "Every Drop Counts: Mastering Water Conservation in Farming",
-    description: "Explore innovative techniques like drip irrigation and rainwater harvesting to make the most of your water resources.",
+    title: "Integrated Pest Management (IPM)",
+    description: "Instead of spraying harmful pesticides, we use natural methods to control pests. This includes using friendly insects, traps, and natural sprays that don't harm the crop or the environment.",
+    imageUrl: "https://picsum.photos/seed/pest/800/600",
+    imageHint: "natural pest control"
+  },
+  {
+    title: "Mulching and Soil Conservation",
+    description: "We cover the soil with a layer of straw or dried leaves (mulch). This protects the soil from heat and wind, keeps it moist, and prevents soil erosion.",
+    imageUrl: "https://picsum.photos/seed/mulch/800/600",
+    imageHint: "mulching field"
   },
 ];
 
-
 export default function BlogPage() {
-  const postsWithImages = blogPosts.map(post => {
-    const placeholder = PlaceHolderImages.find(p => p.id === post.id);
-    return { ...post, ...placeholder };
-  });
-
   return (
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
-      {postsWithImages.map((post) => (
-        <Card key={post.id} className="flex flex-col">
-          <CardHeader>
-            {post.imageUrl && (
-              <div className="relative w-full h-48 mb-4 overflow-hidden rounded-lg">
-                <Image
-                  src={post.imageUrl}
-                  alt={post.title}
-                  fill
-                  style={{objectFit: 'cover'}}
-                  data-ai-hint={post.imageHint}
-                />
+    <div className="space-y-8">
+      {/* Header Section */}
+      <header className="bg-green-700 text-white rounded-lg p-8 text-center shadow-lg">
+        <h1 className="text-4xl font-bold flex items-center justify-center gap-2">🌱 Mannova Blog</h1>
+        <p className="mt-2 text-lg">Sustainable Farming for a Better Tomorrow</p>
+      </header>
+
+      {/* Introduction Section */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-2xl">What is Sustainable Farming?</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4 md:flex md:gap-6 md:items-center">
+            <div className="md:w-2/3">
+                <p className="text-muted-foreground leading-relaxed">
+                    In simple terms, sustainable farming is a way of growing food that is kind to our planet. It means we protect the environment, save water, keep our soil healthy, and ensure that future generations can also farm on this land. It’s about working with nature, not against it.
+                </p>
+            </div>
+             <div className="md:w-1/3">
+                <div className="relative w-full h-48 rounded-lg overflow-hidden">
+                    <Image 
+                        src="https://picsum.photos/seed/farm-intro/800/600" 
+                        alt="A lush green farm"
+                        fill
+                        style={{ objectFit: 'cover' }}
+                        data-ai-hint="lush green farm"
+                    />
+                </div>
+            </div>
+        </CardContent>
+      </Card>
+      
+      {/* Main Content Section */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-2xl">🌿 Methods of Sustainable Farming</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-8">
+          {sustainableMethods.map((method, index) => (
+            <div key={index} className="flex flex-col md:flex-row gap-6 items-start">
+              <div className={`flex-shrink-0 bg-primary/10 text-primary p-3 rounded-full`}>
+                <method.icon className="h-8 w-8" />
               </div>
-            )}
-            <CardTitle>{post.title}</CardTitle>
-            <CardDescription>{post.description}</CardDescription>
-          </CardHeader>
-          <CardContent className="flex-grow">
-            
-          </CardContent>
-          <CardFooter>
-            <Button asChild variant="link" className="p-0 h-auto">
-              <Link href="#" className="flex items-center gap-2">
-                Read More <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-          </CardFooter>
-        </Card>
-      ))}
+              <div className="flex-grow space-y-4 md:w-1/2">
+                <h3 className="text-xl font-semibold">{method.title}</h3>
+                <p className="text-muted-foreground">{method.description}</p>
+              </div>
+              <div className="relative w-full md:w-1/3 h-40 rounded-lg overflow-hidden">
+                 <Image src={method.imageUrl} alt={method.title} fill style={{ objectFit: 'cover' }} data-ai-hint={method.imageHint} />
+              </div>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+
+      {/* Benefits Section */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-2xl">🌎 Why Sustainable Farming Matters</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ul className="list-disc list-inside space-y-2 text-muted-foreground">
+            <li><span className="font-semibold text-foreground">Healthier Food:</span> Crops grown without harmful chemicals are better for our health.</li>
+            <li><span className="font-semibold text-foreground">Better Income for Farmers:</span> It reduces the cost of expensive chemicals and improves soil health, leading to better long-term yields.</li>
+            <li><span className="font-semibold text-foreground">Improves Soil Fertility:</span> Natural methods make the soil richer and more productive for years to come.</li>
+            <li><span className="font-semibold text-foreground">Protects Nature:</span> It helps conserve water, reduce pollution, and supports biodiversity.</li>
+          </ul>
+        </CardContent>
+      </Card>
+
+      {/* Footer */}
+      <footer className="text-center text-sm text-muted-foreground py-4">
+        © 2025 Mannova | Empowering Farmers Sustainably
+      </footer>
     </div>
   );
 }
