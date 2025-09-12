@@ -30,6 +30,12 @@ const getTitleFromPathname = (pathname: string): string => {
   if (pathname.startsWith('/blog')) return 'Blog';
   if (pathname.startsWith('/about')) return 'About Us';
   if (pathname.startsWith('/contacts')) return 'Contact';
+  if (pathname.startsWith('/(app)/dashboard')) return 'Dashboard';
+  if (pathname.startsWith('/(app)/doc-verification')) return 'Document Verification';
+  if (pathname.startsWith('/(app)/community')) return 'Community';
+  if (pathname.startsWith('/(app)/blog')) return 'Blog';
+  if (pathname.startsWith('/(app)/about')) return 'About Us';
+  if (pathname.startsWith('/(app)/contacts')) return 'Contact';
   return 'AgriGain';
 };
 
