@@ -27,13 +27,19 @@ const initialTasks: Task[] = [
   { id: 6, title: 'Prune Lower Leaves', description: 'Improve air circulation to prevent fungal diseases.', points: 10, category: 'Plant Health', crop: 'Vegetables', image: 'https://picsum.photos/seed/pruning/600/400', imageHint: 'pruning tomato plant' },
   { id: 7, title: 'Prepare Land for Planting', description: 'Plow and level the field for the upcoming season.', points: 30, category: 'Preparation', crop: 'Wheat', image: 'https://picsum.photos/seed/plowing/600/400', imageHint: 'plowing field' },
   { id: 8, title: 'Test Soil pH', description: 'Check if the soil pH is optimal for wheat growth (6.0-7.0).', points: 20, category: 'Soil Health', crop: 'Wheat', image: 'https://picsum.photos/seed/soil-ph/600/400', imageHint: 'soil test kit' },
+  { id: 9, title: 'Check for Sugarcane Borers', description: 'Inspect stalks for signs of borer infestation.', points: 20, category: 'Pest Control', crop: 'Sugarcane', image: 'https://picsum.photos/seed/sugarcane-borer/600/400', imageHint: 'sugarcane pest' },
+  { id: 10, title: 'Detrashing Sugarcane', description: 'Remove dry leaves to improve air circulation.', points: 15, category: 'Plant Health', crop: 'Sugarcane', image: 'https://picsum.photos/seed/sugarcane-detrash/600/400', imageHint: 'sugarcane field' },
+  { id: 11, title: 'Monitor for Bollworms', description: 'Check cotton plants for bollworm eggs and larvae.', points: 20, category: 'Pest Control', crop: 'Cotton', image: 'https://picsum.photos/seed/cotton-bollworm/600/400', imageHint: 'cotton pest' },
+  { id: 12, title: 'Apply Neem Oil Spray', description: 'Use neem oil as a natural insecticide for cotton.', points: 15, category: 'Pest Control', crop: 'Cotton', image: 'https://picsum.photos/seed/neem-oil/600/400', imageHint: 'natural insecticide' },
 ];
 
-const crops = ['Paddy', 'Vegetables', 'Wheat'];
+const crops = ['Paddy', 'Vegetables', 'Wheat', 'Sugarcane', 'Cotton'];
 const cropTranslations: { [key: string]: { [lang: string]: string } } = {
   Paddy: { en: 'Paddy', ml: 'നെല്ല്' },
   Vegetables: { en: 'Vegetables', ml: 'പച്ചക്കറികൾ' },
   Wheat: { en: 'Wheat', ml: 'ഗോതമ്പ്' },
+  Sugarcane: { en: 'Sugarcane', ml: 'കരിമ്പ്' },
+  Cotton: { en: 'Cotton', ml: 'പരുത്തി' },
 };
 
 

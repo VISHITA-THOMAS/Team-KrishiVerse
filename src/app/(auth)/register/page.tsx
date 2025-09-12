@@ -53,6 +53,8 @@ const Step2 = ({ nextStep, prevStep, t }: { nextStep: () => void, prevStep: () =
         { value: 'coconut', label: t('cropCoconut', 'register') },
         { value: 'vegetables', label: t('cropVegetables', 'register') },
         { value: 'rubber', label: t('cropRubber', 'register') },
+        { value: 'sugarcane', label: t('cropSugarcane', 'register') },
+        { value: 'cotton', label: t('cropCotton', 'register') },
     ];
     const [selectedCrops, setSelectedCrops] = useState<string[]>([]);
 
