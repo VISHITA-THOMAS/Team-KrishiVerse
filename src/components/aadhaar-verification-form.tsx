@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { verifyAadhaarAction } from '@/app/actions';
 import type { VerifyAadhaarAuthenticityOutput } from '@/ai/flows/verify-aadhaar-authenticity';
-import { Loader2, CheckCircle, XCircle, Upload, Volume2, User, Fingerprint, Calendar, VenetianMask } from 'lucide-react';
+import { Loader2, CheckCircle, XCircle, Upload, Volume2, User, Fingerprint, Calendar, VenetianMask, VolumeX } from 'lucide-react';
 import { Progress } from './ui/progress';
 import { useSpeech } from '@/hooks/use-speech';
 import { useLanguage } from '@/contexts/language-context';
@@ -22,8 +22,9 @@ export default function AadhaarVerificationForm() {
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<VerifyAadhaarAuthenticityOutput | null>(null);
   const { toast } = useToast();
-  const { speak, isSpeaking } = useSpeech();
-  const { t } = useLanguage();
+  const { speak, stop, isSpeaking } = useSpeech();
+  const { t, language } = useLanguage();
+  const [speakingSection, setSpeakingSection] = useState<string | null>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
@@ -39,11 +40,15 @@ export default function AadhaarVerificationForm() {
     }
   };
 
-  const handleSpeak = (text: string) => {
-    speak({ text, lang: language });
+  const handleSpeak = (section: string, text: string) => {
+    if (isSpeaking && speakingSection === section) {
+      stop();
+      setSpeakingSection(null);
+    } else {
+      speak({ text, lang: language });
+      setSpeakingSection(section);
+    }
   };
-  
-  const { language } = useLanguage();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -67,7 +72,7 @@ export default function AadhaarVerificationForm() {
         const verificationResult = await verifyAadhaarAction({ photoDataUri });
         setResult(verificationResult);
         const resultText = `${t('verificationResult', 'docVerification')}: ${verificationResult.isAuthentic ? t('authentic', 'docVerification') : t('notAuthentic', 'docVerification')}. ${t('confidenceScore', 'docVerification')}: ${(verificationResult.confidenceScore * 100).toFixed(0)}%. ${t('aiReasoning', 'docVerification')}: ${verificationResult.reason}`;
-        handleSpeak(resultText);
+        handleSpeak('result', resultText);
       } catch (error) {
         console.error('Verification failed:', error);
         toast({
@@ -98,9 +103,9 @@ export default function AadhaarVerificationForm() {
                     {t('aadhaarVerificationDesc', 'docVerification')}
                 </CardDescription>
             </div>
-            <Button variant="outline" size="icon" onClick={() => handleSpeak(t('aadhaarVerificationDesc', 'docVerification'))} disabled={isSpeaking}>
-                <Volume2 className="h-5 w-5" />
-                <span className="sr-only">{t('readPageContent', 'docVerification')}</span>
+            <Button variant="outline" size="icon" onClick={() => handleSpeak('description', t('aadhaarVerificationDesc', 'docVerification'))}>
+                {isSpeaking && speakingSection === 'description' ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+                <span className="sr-only">{isSpeaking && speakingSection === 'description' ? t('stopReading', 'common') : t('readPageContent', 'docVerification')}</span>
             </Button>
           </div>
         </CardHeader>

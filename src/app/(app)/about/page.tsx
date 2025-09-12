@@ -3,27 +3,31 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Volume2 } from "lucide-react";
+import { Volume2, VolumeX } from "lucide-react";
 import { useSpeech } from "@/hooks/use-speech";
 import { useLanguage } from "@/contexts/language-context";
 
 export default function AboutPage() {
-  const { speak, isSpeaking } = useSpeech();
+  const { speak, stop, isSpeaking } = useSpeech();
   const { language, t } = useLanguage();
 
   const handleSpeak = () => {
-    const textToSpeak = `
-      ${t('title', 'about')}.
-      ${t('p1', 'about')}.
-      ${t('visionTitle', 'about')}.
-      ${t('visionText', 'about')}.
-      ${t('whatWeDoTitle', 'about')}.
-      ${t('li1', 'about')}.
-      ${t('li2', 'about')}.
-      ${t('li3', 'about')}.
-      ${t('li4', 'about')}.
-    `;
-    speak({ text: textToSpeak, lang: language });
+    if (isSpeaking) {
+      stop();
+    } else {
+      const textToSpeak = `
+        ${t('title', 'about')}.
+        ${t('p1', 'about')}.
+        ${t('visionTitle', 'about')}.
+        ${t('visionText', 'about')}.
+        ${t('whatWeDoTitle', 'about')}.
+        ${t('li1', 'about')}.
+        ${t('li2', 'about')}.
+        ${t('li3', 'about')}.
+        ${t('li4', 'about')}.
+      `;
+      speak({ text: textToSpeak, lang: language });
+    }
   };
 
 
@@ -33,9 +37,9 @@ export default function AboutPage() {
         <CardHeader>
           <div className="flex justify-between items-center">
             <CardTitle>{t('title', 'about')}</CardTitle>
-            <Button variant="outline" size="icon" onClick={handleSpeak} disabled={isSpeaking}>
-              <Volume2 className="h-5 w-5" />
-              <span className="sr-only">{t('readContent', 'about')}</span>
+            <Button variant="outline" size="icon" onClick={handleSpeak}>
+              {isSpeaking ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+              <span className="sr-only">{isSpeaking ? t('stopReading', 'common') : t('readContent', 'about')}</span>
             </Button>
           </div>
         </CardHeader>

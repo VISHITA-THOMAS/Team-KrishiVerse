@@ -318,7 +318,8 @@ const translations: { [key: string]: { [lang: string]: any } } = {
             headerLogout: 'Logout',
             sidebarTipTitle: 'Sustainable Tip',
             sidebarLearnMore: 'Learn More',
-            sidebarTipError: 'Could not load a tip right now. Please try again later.'
+            sidebarTipError: 'Could not load a tip right now. Please try again later.',
+            stopReading: 'Stop speaking'
         },
         ml: {
             navDashboard: 'ഡാഷ്ബോർഡ്',
@@ -334,7 +335,8 @@ const translations: { [key: string]: { [lang: string]: any } } = {
             headerLogout: 'ലോഗ്ഔട്ട്',
             sidebarTipTitle: 'സുസ്ഥിരമായ സൂചന',
             sidebarLearnMore: 'കൂടുതലറിയുക',
-            sidebarTipError: 'ഇപ്പോൾ ഒരു സൂചന ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ദയവായി പിന്നീട് ശ്രമിക്കുക.'
+            sidebarTipError: 'ഇപ്പോൾ ഒരു സൂചന ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ദയവായി പിന്നീട് ശ്രമിക്കുക.',
+            stopReading: 'സംസാരം നിർത്തുക'
         }
     },
     profile: {

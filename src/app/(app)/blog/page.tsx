@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
-import { Leaf, Droplets, Recycle, Bug, Sprout, Volume2 } from "lucide-react";
+import { Leaf, Droplets, Recycle, Bug, Sprout, Volume2, VolumeX } from "lucide-react";
 import { useSpeech } from "@/hooks/use-speech";
 import { useLanguage } from "@/contexts/language-context";
 import { Button } from "@/components/ui/button";
@@ -53,11 +53,18 @@ const sustainableMethods = [
 ];
 
 export default function BlogPage() {
-    const { speak, isSpeaking } = useSpeech();
+    const { speak, stop, isSpeaking } = useSpeech();
     const { language, t } = useLanguage();
+    const [speakingId, setSpeakingId] = useState<string | null>(null);
 
-    const createSpeakHandler = (text: string) => () => {
-        speak({ text, lang: language });
+    const createSpeakHandler = (id: string, text: string) => () => {
+        if (isSpeaking && speakingId === id) {
+            stop();
+            setSpeakingId(null);
+        } else {
+            speak({ text, lang: language });
+            setSpeakingId(id);
+        }
     };
 
   return (
@@ -73,9 +80,9 @@ export default function BlogPage() {
         <CardHeader>
             <div className="flex justify-between items-center">
                 <CardTitle className="text-2xl">{t('whatIsTitle', 'blog')}</CardTitle>
-                <Button variant="outline" size="icon" onClick={createSpeakHandler(`${t('whatIsTitle', 'blog')}. ${t('whatIsText', 'blog')}`)} disabled={isSpeaking}>
-                    <Volume2 className="h-5 w-5" />
-                    <span className="sr-only">{t('readSection', 'blog')}</span>
+                <Button variant="outline" size="icon" onClick={createSpeakHandler('whatIs', `${t('whatIsTitle', 'blog')}. ${t('whatIsText', 'blog')}`)}>
+                    {isSpeaking && speakingId === 'whatIs' ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+                    <span className="sr-only">{isSpeaking && speakingId === 'whatIs' ? t('stopReading', 'common') : t('readSection', 'blog')}</span>
                 </Button>
             </div>
         </CardHeader>
@@ -108,6 +115,7 @@ export default function BlogPage() {
           {sustainableMethods.map((method, index) => {
             const title = t(method.titleKey, 'blog');
             const description = t(method.descriptionKey, 'blog');
+            const speakId = `method-${index}`;
             return (
               <div key={index} className="flex flex-col md:flex-row gap-6 items-start">
                 <div className={`flex-shrink-0 bg-primary/10 text-primary p-3 rounded-full`}>
@@ -118,9 +126,9 @@ export default function BlogPage() {
                   <p className="text-muted-foreground">{description}</p>
                 </div>
                  <div className="flex flex-col gap-2 items-end">
-                  <Button variant="outline" size="icon" onClick={createSpeakHandler(`${title}. ${description}`)} disabled={isSpeaking}>
-                      <Volume2 className="h-4 w-4" />
-                      <span className="sr-only">{t('readMethod', 'blog')}</span>
+                  <Button variant="outline" size="icon" onClick={createSpeakHandler(speakId, `${title}. ${description}`)}>
+                      {isSpeaking && speakingId === speakId ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                      <span className="sr-only">{isSpeaking && speakingId === speakId ? t('stopReading', 'common') : t('readMethod', 'blog')}</span>
                   </Button>
                   <div className="relative w-full md:w-48 h-40 rounded-lg overflow-hidden">
                       <Image src={method.imageUrl} alt={title} fill style={{ objectFit: 'cover' }} data-ai-hint={method.imageHint} />
@@ -137,9 +145,9 @@ export default function BlogPage() {
         <CardHeader>
             <div className="flex justify-between items-center">
                 <CardTitle className="text-2xl">{t('whyMattersTitle', 'blog')}</CardTitle>
-                 <Button variant="outline" size="icon" onClick={createSpeakHandler(`${t('whyMattersTitle', 'blog')}. ${t('benefit1', 'blog')} ${t('benefit1Text', 'blog')}. ${t('benefit2', 'blog')} ${t('benefit2Text', 'blog')}. ${t('benefit3', 'blog')} ${t('benefit3Text', 'blog')}. ${t('benefit4', 'blog')} ${t('benefit4Text', 'blog')}`)} disabled={isSpeaking}>
-                    <Volume2 className="h-5 w-5" />
-                    <span className="sr-only">{t('readSection', 'blog')}</span>
+                 <Button variant="outline" size="icon" onClick={createSpeakHandler('benefits', `${t('whyMattersTitle', 'blog')}. ${t('benefit1', 'blog')} ${t('benefit1Text', 'blog')}. ${t('benefit2', 'blog')} ${t('benefit2Text', 'blog')}. ${t('benefit3', 'blog')} ${t('benefit3Text', 'blog')}. ${t('benefit4', 'blog')} ${t('benefit4Text', 'blog')}`)}>
+                    {isSpeaking && speakingId === 'benefits' ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+                    <span className="sr-only">{isSpeaking && speakingId === 'benefits' ? t('stopReading', 'common') : t('readSection', 'blog')}</span>
                 </Button>
             </div>
         </CardHeader>

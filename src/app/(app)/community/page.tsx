@@ -5,10 +5,11 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
-import { MessageSquare, ThumbsUp, Share2, Volume2 } from "lucide-react";
+import { MessageSquare, ThumbsUp, Share2, Volume2, VolumeX } from "lucide-react";
 import { useSpeech } from "@/hooks/use-speech";
 import { useLanguage } from "@/contexts/language-context";
 import Image from "next/image";
+import { useState } from "react";
 
 const posts = [
   {
@@ -36,11 +37,18 @@ const posts = [
 ];
 
 export default function CommunityPage() {
-    const { speak, isSpeaking } = useSpeech();
+    const { speak, stop, isSpeaking } = useSpeech();
     const { language, t } = useLanguage();
+    const [speakingPostId, setSpeakingPostId] = useState<number | null>(null);
 
-    const handleSpeak = (text: string) => {
-        speak({ text, lang: language });
+    const handleSpeak = (postId: number, text: string) => {
+        if (isSpeaking && speakingPostId === postId) {
+            stop();
+            setSpeakingPostId(null);
+        } else {
+            speak({ text, lang: language });
+            setSpeakingPostId(postId);
+        }
     };
 
   return (
@@ -76,9 +84,9 @@ export default function CommunityPage() {
                         <p className="text-xs text-muted-foreground">{post.time}</p>
                     </div>
                 </div>
-                <Button variant="outline" size="icon" onClick={() => handleSpeak(`Post by ${post.author}. ${post.content}`)} disabled={isSpeaking}>
-                    <Volume2 className="h-4 w-4" />
-                    <span className="sr-only">{t('readPost', 'community')}</span>
+                <Button variant="outline" size="icon" onClick={() => handleSpeak(post.id, `Post by ${post.author}. ${post.content}`)}>
+                    {isSpeaking && speakingPostId === post.id ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                    <span className="sr-only">{isSpeaking && speakingPostId === post.id ? t('stopReading', 'common') : t('readPost', 'community')}</span>
                 </Button>
             </CardHeader>
             <CardContent>

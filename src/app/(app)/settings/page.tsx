@@ -6,23 +6,27 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useLanguage } from "@/contexts/language-context";
-import { Volume2, Bell, User, Palette } from "lucide-react";
+import { Volume2, Bell, User, Palette, VolumeX } from "lucide-react";
 import { useSpeech } from "@/hooks/use-speech";
 
 export default function SettingsPage() {
     const { language, setLanguage, t } = useLanguage();
-    const { speak, isSpeaking } = useSpeech();
+    const { speak, stop, isSpeaking } = useSpeech();
 
     const handleSpeak = () => {
-        const textToSpeak = `
-            ${t('title', 'settings')}.
-            ${t('description', 'settings')}.
-            ${t('languageTitle', 'settings')}. ${t('languageDesc', 'settings')}.
-            ${t('notificationsTitle', 'settings')}. ${t('notificationsDesc', 'settings')}. ${t('notif1', 'settings')}. ${t('notif2', 'settings')}. ${t('notif3', 'settings')}.
-            ${t('accountTitle', 'settings')}. ${t('accountDesc', 'settings')}. ${t('editProfile', 'settings')}. ${t('changePhone', 'settings')}. ${t('logout', 'settings')}.
-            ${t('themeTitle', 'settings')}. ${t('themeDesc', 'settings')}.
-        `;
-        speak({ text: textToSpeak, lang: language });
+        if (isSpeaking) {
+            stop();
+        } else {
+            const textToSpeak = `
+                ${t('title', 'settings')}.
+                ${t('description', 'settings')}.
+                ${t('languageTitle', 'settings')}. ${t('languageDesc', 'settings')}.
+                ${t('notificationsTitle', 'settings')}. ${t('notificationsDesc', 'settings')}. ${t('notif1', 'settings')}. ${t('notif2', 'settings')}. ${t('notif3', 'settings')}.
+                ${t('accountTitle', 'settings')}. ${t('accountDesc', 'settings')}. ${t('editProfile', 'settings')}. ${t('changePhone', 'settings')}. ${t('logout', 'settings')}.
+                ${t('themeTitle', 'settings')}. ${t('themeDesc', 'settings')}.
+            `;
+            speak({ text: textToSpeak, lang: language });
+        }
     };
 
 
@@ -33,9 +37,9 @@ export default function SettingsPage() {
                 <h1 className="text-2xl font-bold">{t('title', 'settings')}</h1>
                 <p className="text-muted-foreground">{t('description', 'settings')}</p>
             </div>
-            <Button variant="outline" size="icon" onClick={handleSpeak} disabled={isSpeaking}>
-              <Volume2 className="h-5 w-5" />
-              <span className="sr-only">{t('readContent', 'settings')}</span>
+            <Button variant="outline" size="icon" onClick={handleSpeak}>
+              {isSpeaking ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+              <span className="sr-only">{isSpeaking ? t('stopReading', 'common') : t('readContent', 'settings')}</span>
             </Button>
         </div>
 

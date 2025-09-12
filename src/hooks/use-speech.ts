@@ -25,7 +25,11 @@ export function useSpeech() {
       loadVoices();
       window.speechSynthesis.onvoiceschanged = loadVoices;
 
+      // Cleanup function to cancel speech when component unmounts
       return () => {
+        if(window.speechSynthesis.speaking) {
+          window.speechSynthesis.cancel();
+        }
         window.speechSynthesis.onvoiceschanged = null;
       };
     }
@@ -41,36 +45,46 @@ export function useSpeech() {
       return;
     }
 
-    if (isSpeaking) {
+    if (window.speechSynthesis.speaking) {
       window.speechSynthesis.cancel();
     }
     
-    const utterance = new SpeechSynthesisUtterance(text);
-    
-    // Attempt to find Malayalam voice, fallback to specified lang or default
-    const mlVoice = voices.find(voice => voice.lang.startsWith('ml'));
-    const targetLang = lang.startsWith('ml') ? 'ml-IN' : lang;
+    // Use a timeout to ensure the previous speech is cancelled before starting a new one
+    setTimeout(() => {
+        const utterance = new SpeechSynthesisUtterance(text);
+        
+        const mlVoice = voices.find(voice => voice.lang.startsWith('ml'));
+        const targetLang = lang.startsWith('ml') ? 'ml-IN' : lang;
 
-    utterance.lang = mlVoice ? mlVoice.lang : targetLang;
-    const selectedVoice = voices.find(voice => voice.lang === utterance.lang);
-    if(selectedVoice) {
-        utterance.voice = selectedVoice;
-    }
+        utterance.lang = mlVoice ? mlVoice.lang : targetLang;
+        const selectedVoice = voices.find(voice => voice.lang === utterance.lang);
+        if(selectedVoice) {
+            utterance.voice = selectedVoice;
+        }
 
-    utterance.onstart = () => setIsSpeaking(true);
-    utterance.onend = () => setIsSpeaking(false);
-    utterance.onerror = (event) => {
-      console.error('SpeechSynthesis Error', event);
+        utterance.onstart = () => setIsSpeaking(true);
+        utterance.onend = () => setIsSpeaking(false);
+        utterance.onerror = (event) => {
+          console.error('SpeechSynthesis Error', event);
+          setIsSpeaking(false);
+           toast({
+            title: 'Speech Error',
+            description: 'Could not play the audio.',
+            variant: 'destructive',
+          });
+        };
+
+        window.speechSynthesis.speak(utterance);
+    }, 100);
+
+  }, [isSupported, voices, toast]);
+
+  const stop = useCallback(() => {
+    if (window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
       setIsSpeaking(false);
-       toast({
-        title: 'Speech Error',
-        description: 'Could not play the audio.',
-        variant: 'destructive',
-      });
-    };
+    }
+  }, []);
 
-    window.speechSynthesis.speak(utterance);
-  }, [isSupported, isSpeaking, voices, toast]);
-
-  return { isSupported, isSpeaking, speak };
+  return { isSupported, isSpeaking, speak, stop };
 }

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Volume2, Upload, CheckCircle, Loader2, XCircle } from 'lucide-react';
+import { Volume2, Upload, CheckCircle, Loader2, XCircle, VolumeX } from 'lucide-react';
 import { useSpeech } from '@/hooks/use-speech';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -24,7 +24,7 @@ interface TaskItemProps {
 }
 
 export default function TaskItem({ task, onTaskComplete, isCompleted }: TaskItemProps) {
-  const { speak, isSpeaking } = useSpeech();
+  const { speak, stop, isSpeaking } = useSpeech();
   const { language, t } = useLanguage();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [file, setFile] = useState<File | null>(null);
@@ -38,7 +38,11 @@ export default function TaskItem({ task, onTaskComplete, isCompleted }: TaskItem
   const translatedCategory = t(task.category, 'tasks');
 
   const handleSpeak = () => {
-    speak({ text: `${translatedTitle}. ${translatedDesc}. This task is worth ${task.points} points.`, lang: language });
+    if (isSpeaking) {
+      stop();
+    } else {
+      speak({ text: `${translatedTitle}. ${translatedDesc}. This task is worth ${task.points} points.`, lang: language });
+    }
   };
   
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -125,9 +129,9 @@ export default function TaskItem({ task, onTaskComplete, isCompleted }: TaskItem
         <p className="font-semibold text-primary">{task.points} {t('Points', 'tasks')}</p>
       </CardContent>
       <CardFooter className="flex justify-end gap-2">
-        <Button variant="outline" size="icon" onClick={handleSpeak} disabled={isSpeaking}>
-          <Volume2 className="h-4 w-4" />
-          <span className="sr-only">{t('Speak task', 'tasks')}</span>
+        <Button variant="outline" size="icon" onClick={handleSpeak}>
+          {isSpeaking ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+          <span className="sr-only">{isSpeaking ? t('stopReading', 'common') : t('Speak task', 'tasks')}</span>
         </Button>
         {!isCompleted && (
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>

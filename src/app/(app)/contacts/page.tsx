@@ -4,24 +4,28 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Mail, Phone, MapPin, Volume2 } from "lucide-react";
+import { Mail, Phone, MapPin, Volume2, VolumeX } from "lucide-react";
 import { useSpeech } from "@/hooks/use-speech";
 import { useLanguage } from "@/contexts/language-context";
 
 export default function ContactsPage() {
-    const { speak, isSpeaking } = useSpeech();
+    const { speak, stop, isSpeaking } = useSpeech();
     const { language, t } = useLanguage();
 
     const handleSpeak = () => {
-        const textToSpeak = `
-            ${t('title', 'contacts')}. ${t('description', 'contacts')}.
-            ${t('nameLabel', 'contacts')}. ${t('emailLabel', 'contacts')}. ${t('messageLabel', 'contacts')}.
-            ${t('contactInfoTitle', 'contacts')}.
-            Email: ${t('email', 'contacts')}.
-            Phone: ${t('phone', 'contacts')}.
-            Address: ${t('address', 'contacts')}.
-        `;
-        speak({ text: textToSpeak, lang: language });
+        if (isSpeaking) {
+            stop();
+        } else {
+            const textToSpeak = `
+                ${t('title', 'contacts')}. ${t('description', 'contacts')}.
+                ${t('nameLabel', 'contacts')}. ${t('emailLabel', 'contacts')}. ${t('messageLabel', 'contacts')}.
+                ${t('contactInfoTitle', 'contacts')}.
+                Email: ${t('email', 'contacts')}.
+                Phone: ${t('phone', 'contacts')}.
+                Address: ${t('address', 'contacts')}.
+            `;
+            speak({ text: textToSpeak, lang: language });
+        }
     };
 
   return (
@@ -33,9 +37,9 @@ export default function ContactsPage() {
               <CardTitle>{t('title', 'contacts')}</CardTitle>
               <CardDescription>{t('description', 'contacts')}</CardDescription>
             </div>
-             <Button variant="outline" size="icon" onClick={handleSpeak} disabled={isSpeaking}>
-              <Volume2 className="h-5 w-5" />
-              <span className="sr-only">{t('readContent', 'contacts')}</span>
+             <Button variant="outline" size="icon" onClick={handleSpeak}>
+              {isSpeaking ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+              <span className="sr-only">{isSpeaking ? t('stopReading', 'common') : t('readContent', 'contacts')}</span>
             </Button>
           </div>
         </CardHeader>
