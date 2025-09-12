@@ -5,10 +5,14 @@ import { Star, Award, Trophy, Leaf, Droplets, Recycle, Gift } from 'lucide-react
 import { useUserProfile } from '@/contexts/user-profile-context';
 import { Button } from '../ui/button';
 import Link from 'next/link';
+import { Progress } from '../ui/progress';
 
 export default function GamificationStats() {
   const { t } = useLanguage();
   const { profile } = useUserProfile();
+
+  const nextRewardPoints = 1500; // Example: next reward goal
+  const progressPercentage = Math.min((profile.gamification.totalPoints / nextRewardPoints) * 100, 100);
 
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -50,14 +54,18 @@ export default function GamificationStats() {
       </Card>
        <Card className="bg-primary text-primary-foreground">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">{t('myRewards', 'dashboard')}</CardTitle>
+          <CardTitle className="text-sm font-medium">{t('rewardsProgress', 'dashboard')}</CardTitle>
            <Gift className="h-4 w-4 text-primary-foreground" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold">{profile.gamification.totalPoints.toLocaleString()} {t('points', 'rewards')}</div>
+           <div className="space-y-2">
+            <p className="text-xs">{t('nextReward', 'dashboard')}: {t('gift_hamper', 'rewards_list')} ({nextRewardPoints} {t('points', 'rewards')})</p>
+            <Progress value={progressPercentage} className="h-2 bg-primary-foreground/30" />
+            <p className="text-xs font-semibold">{profile.gamification.totalPoints.toLocaleString()} / {nextRewardPoints.toLocaleString()}</p>
+          </div>
           <Link href="/rewards" passHref>
-            <Button size="sm" variant="secondary" className="w-full mt-2">
-              {t('redeemNow', 'dashboard')}
+            <Button size="sm" variant="secondary" className="w-full mt-3">
+              {t('viewRewards', 'dashboard')}
             </Button>
           </Link>
         </CardContent>

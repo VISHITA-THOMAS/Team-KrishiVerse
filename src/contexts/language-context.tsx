@@ -183,8 +183,9 @@ const translations: { [key: string]: { [lang: string]: any } } = {
             pendingTasks: "Today's Tasks",
             completedTasks: "Completed",
             noCompletedTasks: "You haven't completed any tasks for this crop yet.",
-            myRewards: "My Rewards",
-            redeemNow: "Redeem Now"
+            rewardsProgress: "Rewards Progress",
+            viewRewards: "View All Rewards",
+            nextReward: "Next Reward"
         },
         ml: {
             totalPoints: "ആകെ പോയിന്റുകൾ",
@@ -201,8 +202,9 @@ const translations: { [key: string]: { [lang: string]: any } } = {
             pendingTasks: "ഇന്നത്തെ ടാസ്ക്കുകൾ",
             completedTasks: "പൂർത്തിയായവ",
             noCompletedTasks: "ഈ വിളയുമായി ബന്ധപ്പെട്ട ടാസ്ക്കുകൾ നിങ്ങൾ ഇതുവരെ പൂർത്തിയാക്കിയിട്ടില്ല.",
-            myRewards: "എന്റെ റിവാർഡുകൾ",
-            redeemNow: "ഇപ്പോൾ നേടുക"
+            rewardsProgress: "റിവാർഡ് പുരോഗതി",
+            viewRewards: "എല്ലാ റിവാർഡുകളും കാണുക",
+            nextReward: "അടുത്ത റിവാർഡ്"
         }
     },
     tasks: {
