@@ -25,9 +25,9 @@ export default function GamificationStats() {
         <CardContent>
           <div className="flex items-center gap-2">
             <div className="flex -space-x-2">
-               <Leaf className="h-8 w-8 text-green-500 bg-background rounded-full p-1 border-2 border-primary" title="Soil Saver"/>
-               <Droplets className="h-8 w-8 text-blue-500 bg-background rounded-full p-1 border-2 border-primary" title="Water Warrior"/>
-               <Recycle className="h-8 w-8 text-yellow-500 bg-background rounded-full p-1 border-2 border-primary" title="Compost King"/>
+               <Leaf className="h-8 w-8 text-green-500 bg-background rounded-full p-1 border-2 border-primary" title="Soil Saver" data-ai-hint="leaf icon" />
+               <Droplets className="h-8 w-8 text-blue-500 bg-background rounded-full p-1 border-2 border-primary" title="Water Warrior" data-ai-hint="water droplet" />
+               <Recycle className="h-8 w-8 text-yellow-500 bg-background rounded-full p-1 border-2 border-primary" title="Compost King" data-ai-hint="recycle symbol" />
             </div>
              <p className="text-sm text-muted-foreground mt-2">{t('more', 'dashboard').replace('{count}', '2')}</p>
           </div>
