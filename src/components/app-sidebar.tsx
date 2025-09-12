@@ -23,6 +23,7 @@ const navItems = [
   { href: '/blog', icon: BookOpen, label: 'Blog' },
   { href: '/about', icon: Info, label: 'About Us' },
   { href: '/contacts', icon: Mail, label: 'Contact' },
+  { href: '/settings', icon: Settings, label: 'Settings' },
 ];
 
 export default function AppSidebar() {
@@ -41,11 +42,11 @@ export default function AppSidebar() {
           {navItems.map((item) => (
             <Link
               key={item.label}
-              href={`/(app)${item.href}`}
+              href={item.href}
               className={cn(
                 'flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary',
                 {
-                  'bg-muted text-primary': pathname === `/(app)${item.href}`,
+                  'bg-muted text-primary': pathname === item.href,
                 }
               )}
             >
