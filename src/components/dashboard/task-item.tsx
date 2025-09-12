@@ -105,7 +105,8 @@ export default function TaskItem({ task, onTaskComplete, isCompleted }: TaskItem
           src={task.image}
           alt={task.title}
           fill
-          className="object-cover rounded-t-lg"
+          style={{ objectFit: 'cover' }}
+          className="rounded-t-lg"
           data-ai-hint={task.imageHint}
         />
          {isCompleted && <div className="absolute inset-0 bg-black/50 rounded-t-lg" />}

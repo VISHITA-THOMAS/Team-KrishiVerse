@@ -85,7 +85,7 @@ export default function CommunityPage() {
               <p className="mb-4">{post.content}</p>
               {post.image && (
                  <div className="relative w-full aspect-video rounded-lg overflow-hidden">
-                    <Image src={post.image} alt="Post content" fill className="object-cover" data-ai-hint={post.imageHint} />
+                    <Image src={post.image} alt="Post content" fill style={{ objectFit: "cover" }} data-ai-hint={post.imageHint} />
                  </div>
               )}
             </CardContent>
