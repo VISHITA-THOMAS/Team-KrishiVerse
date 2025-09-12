@@ -9,6 +9,7 @@ import { Ticket, Percent, Tractor, Droplets, Gift, Sun, Leaf, CheckCircle } from
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
+import { Progress } from '@/components/ui/progress';
 
 const rewards = [
   {
@@ -122,29 +123,39 @@ export default function RewardsPage() {
       </Card>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {rewards.map((reward) => (
-          <Card key={reward.id} className="flex flex-col">
-            <div className="relative w-full h-48">
-               <Image src={reward.image} alt={t(reward.id, 'rewards_list')} fill style={{ objectFit: 'cover' }} className="rounded-t-lg" data-ai-hint={reward.imageHint} />
-               <div className="absolute top-2 right-2 bg-black/50 text-white text-xs font-bold p-2 rounded-full flex items-center gap-1">
-                 <reward.icon className="h-4 w-4" />
-                 <span>{t(reward.category, 'rewards')}</span>
-               </div>
-            </div>
-            <CardHeader className="flex-grow">
-              <CardTitle>{t(reward.id, 'rewards_list')}</CardTitle>
-              {'rupeeValue' in reward && reward.rupeeValue && (
-                  <p className="text-sm text-muted-foreground">{t('worth', 'rewards')} ₹{reward.rupeeValue.toLocaleString()}</p>
-              )}
-            </CardHeader>
-            <CardFooter className="flex justify-between items-center">
-              <div className="font-bold text-lg text-primary">{reward.points.toLocaleString()} {t('points', 'rewards')}</div>
-              <Button onClick={() => handleRedeemClick(reward)} disabled={profile.gamification.totalPoints < reward.points}>
-                {t('redeem', 'rewards')}
-              </Button>
-            </CardFooter>
-          </Card>
-        ))}
+        {rewards.map((reward) => {
+          const progress = Math.min((profile.gamification.totalPoints / reward.points) * 100, 100);
+          
+          return (
+            <Card key={reward.id} className="flex flex-col">
+              <div className="relative w-full h-48">
+                 <Image src={reward.image} alt={t(reward.id, 'rewards_list')} fill style={{ objectFit: 'cover' }} className="rounded-t-lg" data-ai-hint={reward.imageHint} />
+                 <div className="absolute top-2 right-2 bg-black/50 text-white text-xs font-bold p-2 rounded-full flex items-center gap-1">
+                   <reward.icon className="h-4 w-4" />
+                   <span>{t(reward.category, 'rewards')}</span>
+                 </div>
+              </div>
+              <CardHeader className="flex-grow pb-2">
+                <CardTitle>{t(reward.id, 'rewards_list')}</CardTitle>
+                {'rupeeValue' in reward && reward.rupeeValue && (
+                    <p className="text-sm text-muted-foreground">{t('worth', 'rewards')} ₹{reward.rupeeValue.toLocaleString()}</p>
+                )}
+              </CardHeader>
+              <CardContent className="pb-4">
+                  <div className="space-y-1">
+                    <Progress value={progress} className="h-2" />
+                    <p className="text-xs text-muted-foreground">{Math.floor(progress)}% {t('progress', 'rewards')}</p>
+                  </div>
+              </CardContent>
+              <CardFooter className="flex justify-between items-center bg-muted/50 p-4 rounded-b-lg">
+                <div className="font-bold text-lg text-primary">{reward.points.toLocaleString()} {t('points', 'rewards')}</div>
+                <Button onClick={() => handleRedeemClick(reward)} disabled={profile.gamification.totalPoints < reward.points}>
+                  {t('redeem', 'rewards')}
+                </Button>
+              </CardFooter>
+            </Card>
+          )
+        })}
       </div>
 
       <Dialog open={isRedeemDialogOpen} onOpenChange={setIsRedeemDialogOpen}>
