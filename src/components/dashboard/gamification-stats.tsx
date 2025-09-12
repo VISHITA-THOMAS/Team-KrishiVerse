@@ -1,10 +1,15 @@
 'use client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLanguage } from '@/contexts/language-context';
-import { Star, Award, Trophy, Leaf, Droplets, Recycle } from 'lucide-react';
+import { Star, Award, Trophy, Leaf, Droplets, Recycle, Gift } from 'lucide-react';
+import { useUserProfile } from '@/contexts/user-profile-context';
+import { Button } from '../ui/button';
+import Link from 'next/link';
 
 export default function GamificationStats() {
   const { t } = useLanguage();
+  const { profile } = useUserProfile();
+
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
       <Card>
@@ -13,7 +18,7 @@ export default function GamificationStats() {
           <Star className="h-4 w-4 text-muted-foreground" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold">12,530</div>
+          <div className="text-2xl font-bold">{profile.gamification.totalPoints.toLocaleString()}</div>
           <p className="text-xs text-muted-foreground">{t('thisMonth', 'dashboard').replace('{points}', '2,012')}</p>
         </CardContent>
       </Card>
@@ -39,17 +44,22 @@ export default function GamificationStats() {
           <Trophy className="h-4 w-4 text-muted-foreground" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold">#7</div>
+          <div className="text-2xl font-bold">#{profile.gamification.leaderboardRank}</div>
           <p className="text-xs text-muted-foreground">{t('topPercent', 'dashboard').replace('{percent}', '5')}</p>
         </CardContent>
       </Card>
        <Card className="bg-primary text-primary-foreground">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">{t('activeChallenge', 'dashboard')}</CardTitle>
+          <CardTitle className="text-sm font-medium">{t('myRewards', 'dashboard')}</CardTitle>
+           <Gift className="h-4 w-4 text-primary-foreground" />
         </CardHeader>
         <CardContent>
-          <div className="text-lg font-bold">Water Savers Week</div>
-          <p className="text-xs">Complete 3 water-related tasks</p>
+          <div className="text-2xl font-bold">{profile.gamification.totalPoints.toLocaleString()} {t('points', 'rewards')}</div>
+          <Link href="/rewards" passHref>
+            <Button size="sm" variant="secondary" className="w-full mt-2">
+              {t('redeemNow', 'dashboard')}
+            </Button>
+          </Link>
         </CardContent>
       </Card>
     </div>
