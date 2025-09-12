@@ -34,14 +34,6 @@ const initialTasks: Task[] = [
 ];
 
 const crops = ['Paddy', 'Vegetables', 'Wheat', 'Sugarcane', 'Cotton'];
-const cropTranslations: { [key: string]: { [lang: string]: string } } = {
-  Paddy: { en: 'Paddy', ml: 'നെല്ല്' },
-  Vegetables: { en: 'Vegetables', ml: 'പച്ചക്കറികൾ' },
-  Wheat: { en: 'Wheat', ml: 'ഗോതമ്പ്' },
-  Sugarcane: { en: 'Sugarcane', ml: 'കരിമ്പ്' },
-  Cotton: { en: 'Cotton', ml: 'പരുത്തി' },
-};
-
 
 export default function TaskList() {
   const [selectedCrop, setSelectedCrop] = useState('Paddy');
@@ -74,7 +66,7 @@ export default function TaskList() {
               <SelectContent>
                 {crops.map(crop => (
                   <SelectItem key={crop} value={crop}>
-                    {cropTranslations[crop][language]}
+                    {t(`crop${crop}`, 'register')}
                   </SelectItem>
                 ))}
               </SelectContent>

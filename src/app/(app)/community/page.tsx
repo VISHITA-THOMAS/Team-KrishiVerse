@@ -17,7 +17,7 @@ const posts = [
     avatar: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=1974&auto=format&fit=crop",
     time: "2 hours ago",
     content: "Just tried the new crop rotation suggestion from Mannova. My soil already feels healthier! Has anyone else seen good results?",
-    image: "https://images.unsplash.com/photo-15917010532 Siddhartha-Jim?q=80&w=1974&auto=format&fit=crop",
+    image: "https://picsum.photos/seed/kerala-farm/1920/1080",
     imageHint: "healthy soil",
     likes: 15,
     comments: 4,
@@ -37,7 +37,7 @@ const posts = [
 
 export default function CommunityPage() {
     const { speak, isSpeaking } = useSpeech();
-    const { language } = useLanguage();
+    const { language, t } = useLanguage();
 
     const handleSpeak = (text: string) => {
         speak({ text, lang: language });
@@ -47,8 +47,8 @@ export default function CommunityPage() {
     <div className="space-y-6 max-w-3xl mx-auto">
       <Card>
         <CardHeader>
-          <CardTitle>Community Forum</CardTitle>
-          <CardDescription>Share tips, ask questions, and connect with fellow farmers.</CardDescription>
+          <CardTitle>{t('title', 'community')}</CardTitle>
+          <CardDescription>{t('description', 'community')}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex gap-4">
@@ -56,8 +56,8 @@ export default function CommunityPage() {
               <AvatarImage src="https://images.unsplash.com/photo-1615751072497-5f5169225a1f?q=80&w=1974&auto=format&fit=crop" />
               <AvatarFallback>MN</AvatarFallback>
             </Avatar>
-            <Input placeholder="What's on your mind, farmer?" className="flex-grow"/>
-            <Button>Post</Button>
+            <Input placeholder={t('placeholder', 'community')} className="flex-grow"/>
+            <Button>{t('post', 'community')}</Button>
           </div>
         </CardContent>
       </Card>
@@ -78,7 +78,7 @@ export default function CommunityPage() {
                 </div>
                 <Button variant="outline" size="icon" onClick={() => handleSpeak(`Post by ${post.author}. ${post.content}`)} disabled={isSpeaking}>
                     <Volume2 className="h-4 w-4" />
-                    <span className="sr-only">Read post</span>
+                    <span className="sr-only">{t('readPost', 'community')}</span>
                 </Button>
             </CardHeader>
             <CardContent>
@@ -92,13 +92,13 @@ export default function CommunityPage() {
             <Separator className="my-2"/>
             <CardFooter className="flex justify-around p-2">
               <Button variant="ghost" className="flex items-center gap-2">
-                <ThumbsUp className="h-4 w-4"/> {post.likes} Likes
+                <ThumbsUp className="h-4 w-4"/> {post.likes} {t('likes', 'community')}
               </Button>
               <Button variant="ghost" className="flex items-center gap-2">
-                <MessageSquare className="h-4 w-4"/> {post.comments} Comments
+                <MessageSquare className="h-4 w-4"/> {post.comments} {t('comments', 'community')}
               </Button>
               <Button variant="ghost" className="flex items-center gap-2">
-                <Share2 className="h-4 w-4"/> Share
+                <Share2 className="h-4 w-4"/> {t('share', 'community')}
               </Button>
             </CardFooter>
           </Card>

@@ -35,6 +35,7 @@ export default function TaskItem({ task, onTaskComplete, isCompleted }: TaskItem
 
   const translatedTitle = t(task.title, 'tasks');
   const translatedDesc = t(task.description, 'tasks');
+  const translatedCategory = t(task.category, 'tasks');
 
   const handleSpeak = () => {
     speak({ text: `${translatedTitle}. ${translatedDesc}. This task is worth ${task.points} points.`, lang: language });
@@ -55,7 +56,7 @@ export default function TaskItem({ task, onTaskComplete, isCompleted }: TaskItem
 
   const handleVerify = async () => {
     if (!file) {
-      toast({ title: "No file selected", variant: "destructive" });
+      toast({ title: t('No file selected', 'tasks'), variant: "destructive" });
       return;
     }
     setIsLoading(true);
@@ -74,19 +75,19 @@ export default function TaskItem({ task, onTaskComplete, isCompleted }: TaskItem
         if (validationResult.isValidContext) {
             onTaskComplete(task.id);
             toast({
-              title: "Task Verified & Completed!",
+              title: t('Task Verified & Completed!', 'tasks'),
               description: validationResult.reason,
             });
             setIsDialogOpen(false);
         } else {
              toast({
-              title: "Verification Failed",
+              title: t('Verification Failed', 'tasks'),
               description: validationResult.reason,
               variant: "destructive",
             });
         }
       } catch (error) {
-        toast({ title: "Verification error", description: "Something went wrong.", variant: "destructive" });
+        toast({ title: t('Verification error', 'tasks'), description: t('Something went wrong.', 'tasks'), variant: "destructive" });
       } finally {
         setIsLoading(false);
       }
@@ -100,7 +101,7 @@ export default function TaskItem({ task, onTaskComplete, isCompleted }: TaskItem
           <CheckCircle className="h-5 w-5" />
         </div>
       )}
-      <div className="relative w-full h-40">
+       <div className="relative w-full h-40 group">
         <Image
           src={task.image}
           alt={task.title}
@@ -109,7 +110,7 @@ export default function TaskItem({ task, onTaskComplete, isCompleted }: TaskItem
           className="rounded-t-lg"
           data-ai-hint={task.imageHint}
         />
-         {isCompleted && <div className="absolute inset-0 bg-black/50 z-10" />}
+        {isCompleted && <div className="absolute inset-0 bg-black/50 z-10" />}
       </div>
       <CardHeader>
         <div className="flex justify-between items-start">
@@ -117,35 +118,35 @@ export default function TaskItem({ task, onTaskComplete, isCompleted }: TaskItem
             <CardTitle className="text-lg">{translatedTitle}</CardTitle>
             <CardDescription>{translatedDesc}</CardDescription>
           </div>
-          <Badge variant="secondary" className="whitespace-nowrap">{task.category}</Badge>
+          <Badge variant="secondary" className="whitespace-nowrap">{translatedCategory}</Badge>
         </div>
       </CardHeader>
       <CardContent className="flex-grow">
-        <p className="font-semibold text-primary">{task.points} Points</p>
+        <p className="font-semibold text-primary">{task.points} {t('Points', 'tasks')}</p>
       </CardContent>
       <CardFooter className="flex justify-end gap-2">
         <Button variant="outline" size="icon" onClick={handleSpeak} disabled={isSpeaking}>
           <Volume2 className="h-4 w-4" />
-          <span className="sr-only">Speak task</span>
+          <span className="sr-only">{t('Speak task', 'tasks')}</span>
         </Button>
         {!isCompleted && (
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
                 <Button>
                 <Upload className="mr-2 h-4 w-4" />
-                Upload Proof
+                {t('Upload Proof', 'tasks')}
                 </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
-                <DialogTitle>Upload Proof for: {translatedTitle}</DialogTitle>
+                <DialogTitle>{t('Upload Proof for', 'tasks').replace('{taskTitle}', translatedTitle)}</DialogTitle>
                 <DialogDescription>
-                    Upload a photo from your field as proof of task completion. You can use your camera or upload a file.
+                    {t('Upload a photo from your field as proof of task completion. You can use your camera or upload a file.', 'tasks')}
                 </DialogDescription>
                 </DialogHeader>
                 <div className="grid gap-4 py-4">
                 <div className="grid w-full max-w-sm items-center gap-1.5">
-                    <Label htmlFor="picture">Picture</Label>
+                    <Label htmlFor="picture">{t('Picture', 'tasks')}</Label>
                     <Input id="picture" type="file" accept="image/*" capture="environment" onChange={handleFileChange} />
                 </div>
                 {preview && (
@@ -162,7 +163,7 @@ export default function TaskItem({ task, onTaskComplete, isCompleted }: TaskItem
                 </div>
                 <Button onClick={handleVerify} disabled={isLoading || !file}>
                     {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <CheckCircle className="mr-2 h-4 w-4" />}
-                    Verify with AI
+                    {t('Verify with AI', 'tasks')}
                 </Button>
             </DialogContent>
             </Dialog>
