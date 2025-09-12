@@ -107,7 +107,7 @@ export default function LoginPage() {
 
 
   return (
-    <Card className="w-full max-w-md mx-auto">
+    <Card className="w-full max-w-md mx-auto bg-card/90 backdrop-blur-sm">
       <CardHeader className="text-center">
         <div className="flex justify-center items-center gap-4 mb-2">
             <Leaf className="h-10 w-10 text-primary" />
