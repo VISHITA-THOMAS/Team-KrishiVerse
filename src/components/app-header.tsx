@@ -21,7 +21,7 @@ import {
 } from '@/components/ui/avatar';
 import { Menu, User, Settings, LogOut } from 'lucide-react';
 import AppSidebar from './app-sidebar';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { Switch } from './ui/switch';
 import { useLanguage } from '@/contexts/language-context';
 import { useUserProfile } from '@/contexts/user-profile-context';
@@ -46,14 +46,13 @@ interface AppHeaderProps {
 
 export default function AppHeader({ language, setLanguage }: AppHeaderProps) {
   const pathname = usePathname();
-  const router = useRouter();
   const { t } = useLanguage();
   const { profile } = useUserProfile();
   const title = getTitleFromPathname(pathname);
 
   const handleLogout = () => {
-    // Perform logout logic here
-    router.push('/login');
+    // Perform logout logic here, then redirect
+    window.location.href = '/login';
   };
 
   return (
@@ -96,12 +95,18 @@ export default function AppHeader({ language, setLanguage }: AppHeaderProps) {
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>{profile.name}</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem asChild>
-                <Link href="/profile"><User className="mr-2 h-4 w-4" />{t('headerProfile', 'common')}</Link>
-            </DropdownMenuItem>
-             <DropdownMenuItem asChild>
-              <Link href="/settings"><Settings className="mr-2 h-4 w-4" />{t('headerSettings', 'common')}</Link>
-            </DropdownMenuItem>
+            <Link href="/profile" passHref legacyBehavior>
+                <DropdownMenuItem>
+                    <User className="mr-2 h-4 w-4" />
+                    <span>{t('headerProfile', 'common')}</span>
+                </DropdownMenuItem>
+            </Link>
+             <Link href="/settings" passHref legacyBehavior>
+                <DropdownMenuItem>
+                    <Settings className="mr-2 h-4 w-4" />
+                    <span>{t('headerSettings', 'common')}</span>
+                </DropdownMenuItem>
+            </Link>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleLogout}>
                 <LogOut className="mr-2 h-4 w-4" />{t('headerLogout', 'common')}
