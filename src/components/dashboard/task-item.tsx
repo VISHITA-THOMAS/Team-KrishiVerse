@@ -1,0 +1,146 @@
+'use client';
+
+import { useState } from 'react';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Volume2, Upload, Camera, CheckCircle, Loader2, XCircle } from 'lucide-react';
+import { useSpeech } from '@/hooks/use-speech';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { useToast } from '@/hooks/use-toast';
+import Image from 'next/image';
+import { validateTaskAction } from '@/app/actions';
+import type { ValidateFarmCropContextOutput } from '@/ai/flows/validate-farm-crop-context';
+
+type Task = {
+  id: number;
+  title: string;
+  description: string;
+  points: number;
+  category: string;
+  crop: string;
+};
+
+interface TaskItemProps {
+  task: Task;
+}
+
+export default function TaskItem({ task }: TaskItemProps) {
+  const { speak, isSpeaking } = useSpeech();
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [file, setFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [result, setResult] = useState<ValidateFarmCropContextOutput | null>(null);
+  const { toast } = useToast();
+
+  const handleSpeak = () => {
+    speak({ text: `${task.title}. ${task.description}. This task is worth ${task.points} points.` });
+  };
+  
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFile = e.target.files?.[0];
+    if (selectedFile) {
+      setFile(selectedFile);
+      setResult(null);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setPreview(reader.result as string);
+      };
+      reader.readAsDataURL(selectedFile);
+    }
+  };
+
+  const handleVerify = async () => {
+    if (!file) {
+      toast({ title: "No file selected", variant: "destructive" });
+      return;
+    }
+    setIsLoading(true);
+    setResult(null);
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = async () => {
+      const photoDataUri = reader.result as string;
+      try {
+        const validationResult = await validateTaskAction({
+          photoDataUri,
+          cropType: task.crop,
+          taskDescription: task.title,
+        });
+        setResult(validationResult);
+        toast({
+          title: validationResult.isValidContext ? "Task Verified" : "Verification Failed",
+          description: validationResult.reason,
+          variant: validationResult.isValidContext ? "default" : "destructive",
+        });
+      } catch (error) {
+        toast({ title: "Verification error", description: "Something went wrong.", variant: "destructive" });
+      } finally {
+        setIsLoading(false);
+      }
+    };
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex justify-between items-start">
+          <div>
+            <CardTitle className="text-lg">{task.title}</CardTitle>
+            <CardDescription>{task.description}</CardDescription>
+          </div>
+          <Badge variant="secondary" className="whitespace-nowrap">{task.category}</Badge>
+        </div>
+      </CardHeader>
+      <CardContent>
+        <p className="font-semibold text-primary">{task.points} Points</p>
+      </CardContent>
+      <CardFooter className="flex justify-end gap-2">
+        <Button variant="outline" size="icon" onClick={handleSpeak} disabled={isSpeaking}>
+          <Volume2 className="h-4 w-4" />
+          <span className="sr-only">Speak task</span>
+        </Button>
+        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+          <DialogTrigger asChild>
+            <Button>
+              <Upload className="mr-2 h-4 w-4" />
+              Upload Proof
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-[425px]">
+            <DialogHeader>
+              <DialogTitle>Upload Proof for: {task.title}</DialogTitle>
+              <DialogDescription>
+                Upload a photo from your field as proof of task completion. You can use your camera or upload a file.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="grid w-full max-w-sm items-center gap-1.5">
+                <Label htmlFor="picture">Picture</Label>
+                <Input id="picture" type="file" accept="image/*" capture="environment" onChange={handleFileChange} />
+              </div>
+              {preview && (
+                 <div className="relative w-full h-48 border-2 border-dashed rounded-lg flex items-center justify-center">
+                    <Image src={preview} alt="Proof preview" fill style={{ objectFit: 'contain' }} className="rounded-lg p-1" />
+                 </div>
+              )}
+               {result && (
+                <div className={`p-3 rounded-md flex items-center gap-2 text-sm ${result.isValidContext ? 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300' : 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300'}`}>
+                  {result.isValidContext ? <CheckCircle className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
+                  <span>{result.reason}</span>
+                </div>
+              )}
+            </div>
+             <Button onClick={handleVerify} disabled={isLoading || !file}>
+                {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <CheckCircle className="mr-2 h-4 w-4" />}
+                Verify with AI
+            </Button>
+          </DialogContent>
+        </Dialog>
+      </CardFooter>
+    </Card>
+  );
+}

@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "blog-1",
+      "description": "A vibrant green field under a clear blue sky, representing sustainable agriculture.",
+      "imageUrl": "https://picsum.photos/seed/101/800/600",
+      "imageHint": "sustainable agriculture"
+    },
+    {
+      "id": "blog-2",
+      "description": "Close-up of hands holding rich, dark soil with a small sprout, symbolizing growth.",
+      "imageUrl": "https://picsum.photos/seed/102/800/600",
+      "imageHint": "soil health"
+    },
+    {
+      "id": "blog-3",
+      "description": "A farmer smiling, standing in their field, showcasing a success story.",
+      "imageUrl": "https://picsum.photos/seed/103/800/600",
+      "imageHint": "happy farmer"
+    },
+    {
+      "id": "blog-4",
+      "description": "A modern drip irrigation system watering rows of healthy crops efficiently.",
+      "imageUrl": "https://picsum.photos/seed/104/800/600",
+      "imageHint": "water conservation"
+    }
+  ]
 }
