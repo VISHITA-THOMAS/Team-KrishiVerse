@@ -94,13 +94,13 @@ export default function TaskItem({ task, onTaskComplete, isCompleted }: TaskItem
   };
 
   return (
-    <Card className="flex flex-col">
+    <Card className="flex flex-col relative overflow-hidden">
        {isCompleted && (
-        <div className="absolute top-2 right-2 bg-green-500 text-white p-1 rounded-full z-10">
+        <div className="absolute top-2 right-2 bg-green-500 text-white p-1 rounded-full z-20">
           <CheckCircle className="h-5 w-5" />
         </div>
       )}
-      <div className="relative w-full h-40">
+      <div className="w-full h-40">
         <Image
           src={task.image}
           alt={task.title}
@@ -109,7 +109,7 @@ export default function TaskItem({ task, onTaskComplete, isCompleted }: TaskItem
           className="rounded-t-lg"
           data-ai-hint={task.imageHint}
         />
-         {isCompleted && <div className="absolute inset-0 bg-black/50 rounded-t-lg" />}
+         {isCompleted && <div className="absolute inset-0 bg-black/50 z-10" />}
       </div>
       <CardHeader>
         <div className="flex justify-between items-start">
