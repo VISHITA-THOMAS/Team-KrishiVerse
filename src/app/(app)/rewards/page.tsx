@@ -55,6 +55,7 @@ const rewards = [
     category: 'Subsidies',
     image: "https://images.unsplash.com/photo-1621258939334-31034255393d?q=80&w=2070&auto=format&fit=crop",
     imageHint: "solar irrigation pump",
+    rupeeValue: 5000,
   },
   {
     id: 'gift_card',
@@ -64,6 +65,7 @@ const rewards = [
     category: 'Vouchers',
     image: "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?q=80&w=1974&auto=format&fit=crop",
     imageHint: "person paying shop",
+    rupeeValue: 200,
   }
 ];
 
@@ -131,6 +133,9 @@ export default function RewardsPage() {
             </div>
             <CardHeader className="flex-grow">
               <CardTitle>{t(reward.id, 'rewards_list')}</CardTitle>
+              {'rupeeValue' in reward && reward.rupeeValue && (
+                  <p className="text-sm text-muted-foreground">{t('worth', 'rewards')} ₹{reward.rupeeValue.toLocaleString()}</p>
+              )}
             </CardHeader>
             <CardFooter className="flex justify-between items-center">
               <div className="font-bold text-lg text-primary">{reward.points.toLocaleString()} {t('points', 'rewards')}</div>

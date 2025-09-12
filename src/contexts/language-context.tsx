@@ -409,6 +409,7 @@ const translations: { [key: string]: { [lang: string]: any } } = {
             Products: "Products",
             Subsidies: "Subsidies",
             Vouchers: "Vouchers",
+            worth: "Worth"
         },
         ml: {
             rewardsStoreTitle: "റിവാർഡ് സ്റ്റോർ",
@@ -429,6 +430,7 @@ const translations: { [key: string]: { [lang: string]: any } } = {
             Products: "ഉൽപ്പന്നങ്ങൾ",
             Subsidies: "സബ്സിഡികൾ",
             Vouchers: "വൗച്ചറുകൾ",
+            worth: "മൂല്യം"
         }
     },
     rewards_list: {
