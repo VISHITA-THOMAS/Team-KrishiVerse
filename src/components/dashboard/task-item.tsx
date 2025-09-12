@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Volume2, Upload, Camera, CheckCircle, Loader2, XCircle } from 'lucide-react';
+import { Volume2, Upload, CheckCircle, Loader2, XCircle } from 'lucide-react';
 import { useSpeech } from '@/hooks/use-speech';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -14,23 +14,16 @@ import Image from 'next/image';
 import { validateTaskAction } from '@/app/actions';
 import type { ValidateFarmCropContextOutput } from '@/ai/flows/validate-farm-crop-context';
 import { useLanguage } from '@/contexts/language-context';
+import type { Task } from './task-list';
 
-type Task = {
-  id: number;
-  title: string;
-  description: string;
-  points: number;
-  category: string;
-  crop: string;
-  image: string;
-  imageHint: string;
-};
 
 interface TaskItemProps {
   task: Task;
+  onTaskComplete: (taskId: number) => void;
+  isCompleted: boolean;
 }
 
-export default function TaskItem({ task }: TaskItemProps) {
+export default function TaskItem({ task, onTaskComplete, isCompleted }: TaskItemProps) {
   const { speak, isSpeaking } = useSpeech();
   const { language, t } = useLanguage();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -78,11 +71,20 @@ export default function TaskItem({ task }: TaskItemProps) {
           taskDescription: task.title,
         });
         setResult(validationResult);
-        toast({
-          title: validationResult.isValidContext ? "Task Verified" : "Verification Failed",
-          description: validationResult.reason,
-          variant: validationResult.isValidContext ? "default" : "destructive",
-        });
+        if (validationResult.isValidContext) {
+            onTaskComplete(task.id);
+            toast({
+              title: "Task Verified & Completed!",
+              description: validationResult.reason,
+            });
+            setIsDialogOpen(false);
+        } else {
+             toast({
+              title: "Verification Failed",
+              description: validationResult.reason,
+              variant: "destructive",
+            });
+        }
       } catch (error) {
         toast({ title: "Verification error", description: "Something went wrong.", variant: "destructive" });
       } finally {
@@ -93,6 +95,11 @@ export default function TaskItem({ task }: TaskItemProps) {
 
   return (
     <Card className="flex flex-col">
+       {isCompleted && (
+        <div className="absolute top-2 right-2 bg-green-500 text-white p-1 rounded-full z-10">
+          <CheckCircle className="h-5 w-5" />
+        </div>
+      )}
       <div className="relative w-full h-40">
         <Image
           src={task.image}
@@ -101,6 +108,7 @@ export default function TaskItem({ task }: TaskItemProps) {
           className="object-cover rounded-t-lg"
           data-ai-hint={task.imageHint}
         />
+         {isCompleted && <div className="absolute inset-0 bg-black/50 rounded-t-lg" />}
       </div>
       <CardHeader>
         <div className="flex justify-between items-start">
@@ -119,43 +127,45 @@ export default function TaskItem({ task }: TaskItemProps) {
           <Volume2 className="h-4 w-4" />
           <span className="sr-only">Speak task</span>
         </Button>
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-          <DialogTrigger asChild>
-            <Button>
-              <Upload className="mr-2 h-4 w-4" />
-              Upload Proof
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="sm:max-w-[425px]">
-            <DialogHeader>
-              <DialogTitle>Upload Proof for: {translatedTitle}</DialogTitle>
-              <DialogDescription>
-                Upload a photo from your field as proof of task completion. You can use your camera or upload a file.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="grid gap-4 py-4">
-              <div className="grid w-full max-w-sm items-center gap-1.5">
-                <Label htmlFor="picture">Picture</Label>
-                <Input id="picture" type="file" accept="image/*" capture="environment" onChange={handleFileChange} />
-              </div>
-              {preview && (
-                 <div className="relative w-full h-48 border-2 border-dashed rounded-lg flex items-center justify-center">
-                    <Image src={preview} alt="Proof preview" fill style={{ objectFit: 'contain' }} className="rounded-lg p-1" />
-                 </div>
-              )}
-               {result && (
-                <div className={`p-3 rounded-md flex items-center gap-2 text-sm ${result.isValidContext ? 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300' : 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300'}`}>
-                  {result.isValidContext ? <CheckCircle className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
-                  <span>{result.reason}</span>
+        {!isCompleted && (
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+            <DialogTrigger asChild>
+                <Button>
+                <Upload className="mr-2 h-4 w-4" />
+                Upload Proof
+                </Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[425px]">
+                <DialogHeader>
+                <DialogTitle>Upload Proof for: {translatedTitle}</DialogTitle>
+                <DialogDescription>
+                    Upload a photo from your field as proof of task completion. You can use your camera or upload a file.
+                </DialogDescription>
+                </DialogHeader>
+                <div className="grid gap-4 py-4">
+                <div className="grid w-full max-w-sm items-center gap-1.5">
+                    <Label htmlFor="picture">Picture</Label>
+                    <Input id="picture" type="file" accept="image/*" capture="environment" onChange={handleFileChange} />
                 </div>
-              )}
-            </div>
-             <Button onClick={handleVerify} disabled={isLoading || !file}>
-                {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <CheckCircle className="mr-2 h-4 w-4" />}
-                Verify with AI
-            </Button>
-          </DialogContent>
-        </Dialog>
+                {preview && (
+                    <div className="relative w-full h-48 border-2 border-dashed rounded-lg flex items-center justify-center">
+                        <Image src={preview} alt="Proof preview" fill style={{ objectFit: 'contain' }} className="rounded-lg p-1" />
+                    </div>
+                )}
+                {result && (
+                    <div className={`p-3 rounded-md flex items-center gap-2 text-sm ${result.isValidContext ? 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300' : 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300'}`}>
+                    {result.isValidContext ? <CheckCircle className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
+                    <span>{result.reason}</span>
+                    </div>
+                )}
+                </div>
+                <Button onClick={handleVerify} disabled={isLoading || !file}>
+                    {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <CheckCircle className="mr-2 h-4 w-4" />}
+                    Verify with AI
+                </Button>
+            </DialogContent>
+            </Dialog>
+        )}
       </CardFooter>
     </Card>
   );

@@ -172,10 +172,13 @@ const translations: { [key: string]: { [lang: string]: any } } = {
             leaderboardRank: "Leaderboard Rank",
             topPercent: "Top {percent}% in your district",
             activeChallenge: "Active Challenge",
-            todaysTasks: "Today's Tasks",
+            tasksTitle: "Tasks",
             crop: "Crop",
             selectCrop: "Select a crop",
-            noTasks: "No tasks for the selected crop today."
+            noTasks: "No tasks for the selected crop today.",
+            pendingTasks: "Today's Tasks",
+            completedTasks: "Completed",
+            noCompletedTasks: "You haven't completed any tasks for this crop yet."
         },
         ml: {
             totalPoints: "ആകെ പോയിന്റുകൾ",
@@ -185,10 +188,13 @@ const translations: { [key: string]: { [lang: string]: any } } = {
             leaderboardRank: "ലീഡർബോർഡ് റാങ്ക്",
             topPercent: "നിങ്ങളുടെ ജില്ലയിൽ മികച്ച {percent}%",
             activeChallenge: "സജീവമായ ചലഞ്ച്",
-            todaysTasks: "ഇന്നത്തെ ടാസ്ക്കുകൾ",
+            tasksTitle: "ടാസ്ക്കുകൾ",
             crop: "വിള",
             selectCrop: "ഒരു വിള തിരഞ്ഞെടുക്കുക",
-            noTasks: "തിരഞ്ഞെടുത്ത വിളയ്ക്ക് ഇന്ന് ടാസ്‌ക്കുകളൊന്നുമില്ല."
+            noTasks: "തിരഞ്ഞെടുത്ത വിളയ്ക്ക് ഇന്ന് ടാസ്‌ക്കുകളൊന്നുമില്ല.",
+            pendingTasks: "ഇന്നത്തെ ടാസ്ക്കുകൾ",
+            completedTasks: "പൂർത്തിയായവ",
+            noCompletedTasks: "ഈ വിളയുമായി ബന്ധപ്പെട്ട ടാസ്ക്കുകൾ നിങ്ങൾ ഇതുവരെ പൂർത്തിയാക്കിയിട്ടില്ല."
         }
     },
     tasks: {
