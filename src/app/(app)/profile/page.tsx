@@ -4,10 +4,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useUserProfile } from "@/contexts/user-profile-context";
 import { useLanguage } from "@/contexts/language-context";
-import { Award, Leaf, Star, Trophy, Droplets, Recycle, Fingerprint } from "lucide-react";
+import { Award, Leaf, Star, Trophy, Droplets, Recycle } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
-import { Button } from "@/components/ui/button";
-import { useToast } from "@/hooks/use-toast";
 
 const badgeIcons: { [key: string]: React.ComponentType<any> } = {
     Leaf: Leaf,
@@ -19,51 +17,6 @@ const badgeIcons: { [key: string]: React.ComponentType<any> } = {
 export default function ProfilePage() {
     const { profile } = useUserProfile();
     const { t } = useLanguage();
-    const { toast } = useToast();
-
-    const handleRegisterBiometrics = async () => {
-        try {
-            // This is a mock. In a real app, you would fetch a challenge
-            // from your server here.
-            const challenge = new Uint8Array(32);
-            window.crypto.getRandomValues(challenge);
-
-            const credential = await navigator.credentials.create({
-                publicKey: {
-                    challenge,
-                    rp: { name: "Mannova", id: window.location.hostname },
-                    user: {
-                        id: new TextEncoder().encode(profile.farmerId),
-                        name: profile.email,
-                        displayName: profile.name,
-                    },
-                    pubKeyCredParams: [{ type: "public-key", alg: -7 }], // ES256
-                    authenticatorSelection: {
-                        authenticatorAttachment: "platform", // or "cross-platform"
-                        userVerification: "required",
-                    },
-                    timeout: 60000,
-                    attestation: "direct"
-                }
-            });
-
-            // In a real app, you would send `credential` to your server
-            // for verification and storage.
-            console.log("Biometric credential created:", credential);
-
-            toast({
-                title: t('biometricSuccessTitle', 'profile'),
-                description: t('biometricSuccessDesc', 'profile'),
-            });
-        } catch (error) {
-            console.error("Biometric registration failed:", error);
-            toast({
-                title: t('biometricErrorTitle', 'profile'),
-                description: t('biometricErrorDesc', 'profile'),
-                variant: 'destructive',
-            });
-        }
-    }
 
     return (
         <div className="space-y-6">
@@ -127,19 +80,6 @@ export default function ProfilePage() {
                             </div>
                         )
                     })}
-                </CardContent>
-            </Card>
-
-             <Card>
-                <CardHeader>
-                    <CardTitle>{t('securityTitle', 'profile')}</CardTitle>
-                    <CardDescription>{t('securityDesc', 'profile')}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <Button onClick={handleRegisterBiometrics}>
-                        <Fingerprint className="mr-2 h-4 w-4" />
-                        {t('registerBiometric', 'profile')}
-                    </Button>
                 </CardContent>
             </Card>
         </div>

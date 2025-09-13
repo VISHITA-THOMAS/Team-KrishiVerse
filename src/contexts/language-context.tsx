@@ -24,7 +24,6 @@ const translations: { [key: string]: { [lang: string]: any } } = {
             aadhaarPlaceholder: 'Enter your ID number',
             consentLabel: 'I agree that Mannova will use my data only for farming benefits and government schemes.',
             login: 'Login',
-            biometric: 'Login with Fingerprint',
             voiceInstruction: 'Please enter your phone number.',
             invalidPhone: "Invalid Phone Number",
             invalidPhoneDesc: "Please enter a valid 10-digit number.",
@@ -34,16 +33,9 @@ const translations: { [key: string]: { [lang: string]: any } } = {
             consentRequiredDesc: "Please agree to the terms to continue.",
             invalidOtp: "Invalid OTP",
             invalidOtpDesc: "Please enter the 4-digit OTP.",
-            consentBiometric: "Please agree to the terms to use biometric login.",
-            biometricLogin: "Biometric Login",
-            biometricLoginDesc: "Please use your fingerprint or face to log in.",
             loginSuccess: "Login Successful",
             noAccount: "Don't have an account?",
             registerNow: "Register Now",
-            biometricPrompt: "Biometric Prompt",
-            biometricPromptDesc: "Please use your fingerprint or face to log in.",
-            biometricFailed: "Biometric Login Failed",
-            biometricFailedDesc: "Could not verify your identity. Please try again or use another login method."
         },
         ml: {
             title: 'മന്നോവ – ഒരുമിച്ച് സുസ്ഥിരമായി വളരാം',
@@ -57,7 +49,6 @@ const translations: { [key: string]: { [lang: string]: any } } = {
             aadhaarPlaceholder: 'നിങ്ങളുടെ ഐഡി നമ്പർ നൽകുക',
             consentLabel: 'കർഷകർക്കുള്ള ആനുകൂല്യങ്ങൾക്കും സർക്കാർ പദ്ധതികൾക്കും വേണ്ടി മാത്രം മന്നോവ എന്റെ ഡാറ്റ ഉപയോഗിക്കുമെന്ന് ഞാൻ സമ്മതിക്കുന്നു.',
             login: 'ലോഗിൻ ചെയ്യുക',
-            biometric: 'വിരലടയാളം ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക',
             voiceInstruction: 'ദയവായി നിങ്ങളുടെ ഫോൺ നമ്പർ നൽകുക.',
             invalidPhone: "തെറ്റായ ഫോൺ നമ്പർ",
             invalidPhoneDesc: "ദയവായി 10 അക്ക നമ്പർ നൽകുക.",
@@ -67,16 +58,9 @@ const translations: { [key: string]: { [lang: string]: any } } = {
             consentRequiredDesc: "തുടരാൻ ദയവായി നിബന്ധനകൾ അംഗീകരിക്കുക.",
             invalidOtp: "തെറ്റായ ഒ.ടി.പി",
             invalidOtpDesc: "ദയവായി 4 അക്ക OTP നൽകുക.",
-            consentBiometric: "ബയോമെട്രിക് ലോഗിൻ ഉപയോഗിക്കുന്നതിന് ദയവായി നിബന്ധനകൾ അംഗീകരിക്കുക.",
-            biometricLogin: "ബയോമെട്രിക് ലോഗിൻ",
-            biometricLoginDesc: "ലോഗിൻ ചെയ്യാൻ നിങ്ങളുടെ വിരലടയാളം അല്ലെങ്കിൽ മുഖം ഉപയോഗിക്കുക.",
             loginSuccess: "ലോഗിൻ വിജയിച്ചു",
             noAccount: "അക്കൗണ്ട് ഇല്ലേ?",
             registerNow: "ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യുക",
-            biometricPrompt: "ബയോമെട്രിക് അഭ്യർത്ഥന",
-            biometricPromptDesc: "ലോഗിൻ ചെയ്യാൻ നിങ്ങളുടെ വിരലടയാളം അല്ലെങ്കിൽ മുഖം ഉപയോഗിക്കുക.",
-            biometricFailed: "ബയോമെട്രിക് ലോഗിൻ പരാജയപ്പെട്ടു",
-            biometricFailedDesc: "നിങ്ങളുടെ ഐഡന്റിറ്റി പരിശോധിക്കാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ മറ്റൊരു ലോഗിൻ രീതി ഉപയോഗിക്കുക."
         }
     },
     register: {
@@ -354,13 +338,6 @@ const translations: { [key: string]: { [lang: string]: any } } = {
             profileGamificationStats: "Gamification Stats",
             profileLevel: "Level",
             profilePointsToNextLevel: "points to next level",
-            securityTitle: "Security",
-            securityDesc: "Manage your sign-in methods.",
-            registerBiometric: "Register Fingerprint",
-            biometricSuccessTitle: "Fingerprint Registered",
-            biometricSuccessDesc: "You can now use your fingerprint to log in.",
-            biometricErrorTitle: "Registration Failed",
-            biometricErrorDesc: "Could not register fingerprint. Your device may not support it or you may have cancelled the request."
         },
         ml: {
             profileFarmerId: "കർഷക ഐഡി",
@@ -368,13 +345,6 @@ const translations: { [key: string]: { [lang: string]: any } } = {
             profileGamificationStats: "ഗെയിമിഫിക്കേഷൻ സ്ഥിതിവിവരക്കണക്കുകൾ",
             profileLevel: "ലെവൽ",
             profilePointsToNextLevel: "അടുത്ത ലെവലിലേക്ക് പോയിന്റുകൾ",
-            securityTitle: "സുരക്ഷ",
-            securityDesc: "നിങ്ങളുടെ സൈൻ-ഇൻ രീതികൾ നിയന്ത്രിക്കുക.",
-            registerBiometric: "വിരലടയാളം രജിസ്റ്റർ ചെയ്യുക",
-            biometricSuccessTitle: "വിരലടയാളം രജിസ്റ്റർ ചെയ്തു",
-            biometricSuccessDesc: "ലോഗിൻ ചെയ്യാൻ നിങ്ങൾക്ക് ഇപ്പോൾ വിരലടയാളം ഉപയോഗിക്കാം.",
-            biometricErrorTitle: "രജിസ്ട്രേഷൻ പരാജയപ്പെട്ടു",
-            biometricErrorDesc: "വിരലടയാളം രജിസ്റ്റർ ചെയ്യാൻ കഴിഞ്ഞില്ല. നിങ്ങളുടെ ഉപകരണം ഇത് പിന്തുണയ്ക്കുന്നില്ലായിരിക്കാം അല്ലെങ്കിൽ നിങ്ങൾ അഭ്യർത്ഥന റദ്ദാക്കിയിരിക്കാം."
         }
     },
     badges: {

@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Switch } from "@/components/ui/switch";
-import { Leaf, Phone, KeyRound, Fingerprint, Mic, Loader2 } from "lucide-react";
+import { Leaf, Phone, KeyRound, Mic, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from '@/contexts/language-context';
 import Link from 'next/link';
@@ -27,31 +27,11 @@ export default function LoginPage() {
   const [consent, setConsent] = useState(false);
   const [isOtpSent, setIsOtpSent] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [isBiometricAvailable, setIsBiometricAvailable] = useState(false);
   const [location, setLocation] = useState<GeolocationCoordinates | null>(null);
 
   const { toast } = useToast();
 
   useEffect(() => {
-    // Check for WebAuthn (biometric) availability
-    if (navigator.credentials && typeof navigator.credentials.create === 'function') {
-        navigator.credentials.create({
-            publicKey: {
-                rp: { name: 'localhost' },
-                user: { id: new Uint8Array(16), name: 'test', displayName: 'Test' },
-                challenge: new Uint8Array(16),
-                pubKeyCredParams: [{ type: 'public-key', alg: -7 }],
-                authenticatorSelection: { authenticatorAttachment: 'platform' }
-            }
-        }).then(() => {
-            // This is a check, not actual creation. If it doesn't throw, we assume available.
-        }).catch(() => {
-            // If it's not available or the user cancels, we might end up here.
-            // For this check, we'll see if the API exists.
-        });
-        setIsBiometricAvailable(true);
-    }
-    
     // Mock GPS capture
     navigator.geolocation.getCurrentPosition(
       (position) => {
@@ -100,46 +80,6 @@ export default function LoginPage() {
     window.location.href = '/dashboard';
   };
   
-  const handleBiometricLogin = async () => {
-    if (!consent) {
-        toast({ title: t('consentRequired', 'login'), description: t('consentBiometric', 'login'), variant: 'destructive' });
-        return;
-    }
-    setIsLoading(true);
-    toast({ title: t('biometricPrompt', 'login'), description: t('biometricPromptDesc', 'login') });
-    
-    try {
-        // This is a mock. In a real app, you would fetch this challenge
-        // from your server.
-        const challenge = new Uint8Array(32);
-        window.crypto.getRandomValues(challenge);
-
-        const credential = await navigator.credentials.get({
-            publicKey: {
-                challenge,
-                timeout: 60000,
-                rpId: window.location.hostname,
-                userVerification: 'required',
-            }
-        });
-
-        // In a real app, you would send `credential` to your server
-        // for verification. If successful, the server would log the user in.
-        console.log("Biometric credential retrieved:", credential);
-        
-        // Mock successful login
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        toast({ title: t('loginSuccess', 'login') });
-        window.location.href = '/dashboard';
-
-    } catch (error) {
-        console.error("Biometric login failed:", error);
-        toast({ title: t('biometricFailed', 'login'), description: t('biometricFailedDesc', 'login'), variant: 'destructive' });
-    } finally {
-        setIsLoading(false);
-    }
-  };
-
   const handleVoiceInstruction = () => {
     if ('speechSynthesis' in window) {
       const utterance = new SpeechSynthesisUtterance(t('voiceInstruction', 'login'));
@@ -225,7 +165,7 @@ export default function LoginPage() {
           </div>
           
           <Button type="submit" className="w-full h-14 text-lg" disabled={isLoading}>
-            {isLoading && !isBiometricAvailable ? <Loader2 className="animate-spin" /> : (isOtpSent ? t('login', 'login') : t('sendOtp', 'login'))}
+            {isLoading ? <Loader2 className="animate-spin" /> : (isOtpSent ? t('login', 'login') : t('sendOtp', 'login'))}
           </Button>
         </form>
          <div className="mt-4 text-center text-sm">
@@ -236,12 +176,6 @@ export default function LoginPage() {
           </div>
       </CardContent>
       <CardFooter className="flex-col gap-4">
-        {isBiometricAvailable && (
-             <Button variant="outline" className="w-full h-14 text-lg" onClick={handleBiometricLogin} disabled={!consent || isLoading}>
-                {isLoading ? <Loader2 className="animate-spin" /> : <Fingerprint className="mr-2 h-6 w-6" />}
-                {t('biometric', 'login')}
-            </Button>
-        )}
       </CardFooter>
     </Card>
   );
