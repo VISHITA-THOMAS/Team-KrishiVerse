@@ -6,6 +6,7 @@ import { Award, Recycle, Leaf } from 'lucide-react';
 // Mock user profile data
 const mockProfile = {
   name: 'R. Kumar',
+  email: 'r.kumar@example.com',
   farmerId: 'MN-FARM-12345',
   avatar: 'https://images.unsplash.com/photo-1615751072497-5f5169225a1f?q=80&w=1974&auto=format&fit=crop',
   joinDate: 'January 15, 2024',
